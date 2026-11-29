@@ -17,8 +17,8 @@ export default function HomePage() {
       <Benefits />
       <Team />
       <Classes />
-      <Pricing />
       <FreeTrial />
+      <Pricing />
       <Contacts />
     </>
   );

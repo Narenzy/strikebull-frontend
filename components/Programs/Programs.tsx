@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 
 import css from "./Programs.module.css";
@@ -26,16 +25,13 @@ export default function Programs() {
         </div>
 
         <article className={css.programs_content}>
-          <div className={css.programs_image_wrapper}>
-            <Image
+          <picture className={css.programs_image_wrapper}>
+            <img
               className={css.programs_image}
-              src="/img/programs/program-mma.webp"
-              alt="MMA-Training bei Strikebull MMA Club"
-              width={1200}
-              height={900}
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 48vw"
+              src="/img/programs/programs-training.webp"
+              alt="MMA-Training beim Strikebull MMA Club"
             />
-          </div>
+          </picture>
 
           <div className={css.programs_info}>
             <p className={css.programs_category}>MIXED MARTIAL ARTS</p>

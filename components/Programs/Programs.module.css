@@ -179,44 +179,36 @@
 /* Tablet */
 
 @media screen and (min-width: 768px) {
-  .section_programs {
-    margin: 96px 0;
-  }
-
-  .programs_container {
-    gap: 48px;
-  }
-
-  .programs_title {
-    font-size: 40px;
-  }
-
   .programs_content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
 
   .programs_image_wrapper {
-    height: 100%;
-    min-height: 420px;
+    width: 100%;
+    height: 420px;
   }
 
   .programs_image {
+    width: 100%;
     height: 100%;
-    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .programs_info {
+    width: 100%;
+    max-width: 760px;
   }
 
   .programs_subtitle {
-    font-size: 30px;
+    font-size: 34px;
   }
 
   .programs_description {
     font-size: 17px;
   }
 }
-
 /* Desktop */
 
 @media screen and (min-width: 1280px) {

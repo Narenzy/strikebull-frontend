@@ -28,7 +28,7 @@ export default function Pricing() {
         duration: 1,
         ease: "easeInOut",
       }}
-      viewport={{ once: false }}
+      viewport={{ once: true }}
       className={css.pricing_section}
       id="pricing"
     >

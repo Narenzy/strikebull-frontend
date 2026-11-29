@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 
 import { useContactRequestStore } from "@/lib/store/contactRequestStore";
 
 import css from "./Hero.module.css";
-import Link from "next/link";
 
 export default function Hero() {
   const setSelectedPlanId = useContactRequestStore(
@@ -23,8 +23,8 @@ export default function Hero() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: -50 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{
         duration: 1,
         ease: "easeInOut",
@@ -33,37 +33,62 @@ export default function Hero() {
       id="hero"
     >
       <div className={`container ${css.hero_container}`}>
-        <motion.h1
-          initial={{ opacity: 0, filter: "blur(10px)" }}
-          animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.8 }}
-          className={css.hero_title}
-        >
-          STRIKEBULL MMA CLUB
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          className={css.hero_text_under}
-        >
-          Mehr als nur ein Fitnessstudio. Ein Ort, an dem du stärker wirst,
-          deine Fähigkeiten verbesserst und mit einem klaren Ziel trainierst.
-        </motion.p>
-
-        <div className={css.hero_action}>
-          <a
-            href="#contacts"
-            className={css.hero_btn_book}
-            onClick={handleFreeTrialClick}
+        <div className={css.hero_content}>
+          <motion.h1
+            className={css.hero_title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            GRATIS PROBETRAINING BUCHEN
-          </a>
+            <motion.span
+              className={css.hero_title_left}
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.2,
+                ease: "easeOut",
+              }}
+            >
+              STRIKEBULL
+            </motion.span>
 
-          <Link href="/more-info" className={css.hero_btn_learn}>
-            MEHR ERFAHREN
-          </Link>
+            <motion.span
+              className={css.hero_title_right}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.2,
+                ease: "easeOut",
+              }}
+            >
+              MMA CLUB
+            </motion.span>
+          </motion.h1>
+
+          <motion.div
+            className={css.hero_action}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.45,
+              ease: "easeOut",
+            }}
+          >
+            <a
+              href="#contacts"
+              className={css.hero_btn_book}
+              onClick={handleFreeTrialClick}
+            >
+              GRATIS PROBETRAINING
+            </a>
+
+            <Link href="/more-info" className={css.hero_btn_learn}>
+              CLUB ENTDECKEN
+            </Link>
+          </motion.div>
         </div>
       </div>
     </motion.section>

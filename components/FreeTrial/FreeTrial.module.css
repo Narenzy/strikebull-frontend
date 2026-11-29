@@ -1,56 +1,124 @@
 /* Mobile */
 
-/* Free trial section */
-
 .freetrial_section {
-  margin: 35px auto 24px;
+  position: relative;
+
+  width: 100%;
+  margin-bottom: 72px;
+
+  overflow: hidden;
+
+  aspect-ratio: 4 / 5;
+
+  background-color: #111;
 }
 
-/* Free trial container */
+/* Background */
+
+.freetrial_background {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.freetrial_background_image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  filter: brightness(0.95);
+}
+
+/* Overlay */
+
+.freetrial_overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.4) 45%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+}
+
+/* Container */
 
 .freetrial_container {
+  position: relative;
+  z-index: 1;
+
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding-block: 48px;
 }
 
-/* Free trial content */
+/* Content */
+
+.freetrial_content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+
+  width: 100%;
+  max-width: 520px;
+}
 
 .freetrial_label {
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-
   color: var(--color-accent-red);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .freetrial_title {
-  font-weight: 800;
-  font-size: 31px;
-
   color: var(--color-text);
+
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .freetrial_description {
-  font-size: 14px;
+  color: #c2c2c2;
 
-  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.7;
 }
 
-/* Free trial button */
+/* Button */
 
 .freetrial_btn {
-  width: 100%;
-  height: auto;
-  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  border-radius: 4px;
+  min-width: 220px;
+  padding: 14px 24px;
 
-  font-weight: 600;
-  font-size: 12px;
+  border: none;
+  border-radius: 999px;
 
   color: var(--color-text);
-  background: var(--color-accent-red);
+  background-color: var(--color-accent-red);
+
+  font-size: 12px;
+  font-weight: 700;
 
   cursor: pointer;
 
@@ -59,34 +127,87 @@
     transform 120ms ease;
 }
 
-/* Hover */
-
 @media (hover: hover) {
   .freetrial_btn:hover {
     background-color: var(--color-hover-red);
   }
 }
 
-/* Focus */
-
 .freetrial_btn:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
 
-/* Active */
-
 .freetrial_btn:active {
-  background-color: var(--color-hover-red);
   transform: scale(0.98);
 }
 
 /* Tablet */
 
 @media screen and (min-width: 768px) {
+  .freetrial_section {
+    margin-bottom: 96px;
+
+    aspect-ratio: 16 / 10;
+  }
+
+  .freetrial_container {
+    padding-block: 56px;
+  }
+
+  .freetrial_content {
+    max-width: 60%;
+    gap: 24px;
+  }
+
+  .freetrial_title {
+    font-size: 44px;
+  }
+
+  .freetrial_description {
+    font-size: 17px;
+  }
+
+  .freetrial_btn {
+    min-width: 240px;
+    padding: 16px 28px;
+
+    font-size: 13px;
+  }
 }
 
 /* Desktop */
 
 @media screen and (min-width: 1280px) {
+  .freetrial_section {
+    margin-bottom: 120px;
+
+    aspect-ratio: 16 / 7;
+  }
+
+  .freetrial_container {
+    padding-block: 64px;
+  }
+
+  .freetrial_content {
+    max-width: 560px;
+    gap: 26px;
+  }
+
+  .freetrial_label {
+    font-size: 13px;
+  }
+
+  .freetrial_title {
+    font-size: 56px;
+  }
+
+  .freetrial_description {
+    font-size: 18px;
+  }
+
+  .freetrial_btn {
+    min-width: 260px;
+    padding: 18px 32px;
+  }
 }

@@ -13,11 +13,10 @@
 .team_heading {
   display: flex;
   flex-direction: column;
+  gap: 12px;
 }
 
 .team_label {
-  padding-bottom: 12px;
-
   color: var(--color-accent-red);
 
   font-size: 12px;
@@ -42,14 +41,13 @@
 /* Image */
 
 .team_image_wrapper {
-  overflow: hidden;
+  width: 100%;
 
+  overflow: hidden;
   border-radius: 12px;
 }
 
 .team_image {
-  display: block;
-
   width: 100%;
   height: auto;
 
@@ -65,13 +63,17 @@
 .team_content {
   display: flex;
   flex-direction: column;
+  gap: 28px;
 }
 
 .team_content_header {
   position: relative;
 
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
   padding-left: 18px;
-  padding-bottom: 24px;
 }
 
 .team_content_header::before {
@@ -88,8 +90,6 @@
 }
 
 .team_role {
-  padding-bottom: 10px;
-
   color: var(--color-accent-red);
 
   font-size: 12px;
@@ -104,13 +104,12 @@
 }
 
 .team_text_block {
-  padding-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .team_description {
-  padding-top: 20px;
-  padding-bottom: 16px;
-
   color: var(--color-muted);
 
   font-size: 16px;
@@ -120,8 +119,8 @@
 /* Stats */
 
 .team_stats {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
@@ -167,19 +166,34 @@
     margin: 96px 0;
   }
 
+  .team_container {
+    gap: 48px;
+  }
+
   .team_title {
     font-size: 42px;
   }
 
   .team_profile {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 48px;
+    gap: 40px;
+  }
+
+  .team_image_wrapper {
+    width: 100%;
+  }
+
+  .team_image {
+    width: 100%;
+    height: auto;
+  }
+
+  .team_content {
+    width: 100%;
+    max-width: 760px;
   }
 
   .team_member_name {
-    font-size: 36px;
+    font-size: 38px;
   }
 
   .team_description {
@@ -187,16 +201,12 @@
   }
 
   .team_stats {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    flex-direction: row;
+    gap: 24px;
   }
 
   .team_stat {
-    padding: 18px 0;
-  }
-
-  .team_stat_value {
-    font-size: 28px;
+    flex: 1;
   }
 }
 
@@ -216,17 +226,23 @@
   }
 
   .team_profile {
-    grid-template-columns: 420px minmax(0, 640px);
+    flex-direction: row;
+    align-items: center;
     gap: 80px;
   }
 
+  .team_image_wrapper {
+    width: 40%;
+    flex-shrink: 0;
+  }
+
   .team_content {
+    width: 60%;
     max-width: 640px;
   }
 
   .team_content_header {
     padding-left: 22px;
-    padding-bottom: 28px;
   }
 
   .team_role {
@@ -239,7 +255,6 @@
 
   .team_description {
     font-size: 18px;
-    padding-top: 30px;
   }
 
   .team_stats {

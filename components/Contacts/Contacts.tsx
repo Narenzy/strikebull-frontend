@@ -75,26 +75,8 @@ export default function Contacts() {
       id="contacts"
     >
       <div className={`container ${css.contacts_container}`}>
-        <div className={css.contacts_top}>
-          <div className={css.contacts_info}>
-            <p className={css.contacts_label}>KONTAKTIERE UNS</p>
-
-            <h2 className={css.contacts_title}>KONTAKT</h2>
-
-            <address className={css.contacts_address}>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Masanserstrasse+205+7000+Chur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Masanserstrasse 205, 7000 Chur
-              </a>
-
-              <a href="tel:+41799032532">+41 79 903 25 32</a>
-
-              <a href="mailto:info@strikebull.ch">info@strikebull.ch</a>
-            </address>
-          </div>
+        <div className={css.contacts_layout}>
+          {/* Left side */}
 
           <div className={css.contacts_map}>
             <iframe
@@ -106,125 +88,151 @@ export default function Contacts() {
               title="Standort des Strikebull MMA Clubs"
             />
           </div>
-        </div>
 
-        {selectedPlan && (
-          <div className={css.selected_plan}>
-            <p className={css.selected_plan_label}>Ausgewählter Tarif</p>
+          {/* Right side */}
 
-            <p className={css.selected_plan_value}>
-              {selectedPlan.title} — {selectedPlan.price}
-            </p>
-          </div>
-        )}
+          <div className={css.contacts_content}>
+            <div className={css.contacts_info}>
+              <p className={css.contacts_label}>KONTAKTIERE UNS</p>
 
-        <form
-          className={css.contacts_form}
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-        >
-          <div className={css.form_field}>
-            <label htmlFor="firstName">Vorname</label>
+              <h2 className={css.contacts_title}>KONTAKT</h2>
 
-            <input
-              className={css.form_input}
-              id="firstName"
-              type="text"
-              autoComplete="given-name"
-              {...register("firstName")}
-            />
+              <address className={css.contacts_address}>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Masanserstrasse+205+7000+Chur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Masanserstrasse 205, 7000 Chur
+                </a>
 
-            {errors.firstName && (
-              <p className={css.form_error}>{errors.firstName.message}</p>
+                <a href="tel:+41799032532">+41 79 903 25 32</a>
+
+                <a href="mailto:info@strikebull.ch">info@strikebull.ch</a>
+              </address>
+            </div>
+
+            {selectedPlan && (
+              <div className={css.selected_plan}>
+                <p className={css.selected_plan_label}>Ausgewählter Tarif</p>
+
+                <p className={css.selected_plan_value}>
+                  {selectedPlan.title} — {selectedPlan.price}
+                </p>
+              </div>
             )}
-          </div>
 
-          <div className={css.form_field}>
-            <label htmlFor="lastName">Nachname</label>
-
-            <input
-              className={css.form_input}
-              id="lastName"
-              type="text"
-              autoComplete="family-name"
-              {...register("lastName")}
-            />
-
-            {errors.lastName && (
-              <p className={css.form_error}>{errors.lastName.message}</p>
-            )}
-          </div>
-
-          <div className={css.form_field}>
-            <label htmlFor="email">E-Mail</label>
-
-            <input
-              className={css.form_input}
-              id="email"
-              type="email"
-              autoComplete="email"
-              {...register("email")}
-            />
-
-            {errors.email && (
-              <p className={css.form_error}>{errors.email.message}</p>
-            )}
-          </div>
-
-          <div className={css.form_field}>
-            <label htmlFor="email">E-Mail Bestätigung</label>
-
-            <input
-              className={css.form_input}
-              id="confirEmail"
-              type="email"
-              autoComplete="email"
-              {...register("confirmEmail")}
-            />
-
-            {errors.confirmEmail && (
-              <p className={css.form_error}>{errors.confirmEmail.message}</p>
-            )}
-          </div>
-
-          <div className={css.form_field}>
-            <label htmlFor="message">Nachricht</label>
-
-            <textarea
-              className={css.form_textarea}
-              id="message"
-              rows={8}
-              {...register("message")}
-            />
-
-            {errors.message && (
-              <p className={css.form_error}>{errors.message.message}</p>
-            )}
-          </div>
-
-          <div className={css.form_actions}>
-            <button
-              className={css.form_button}
-              type="submit"
-              disabled={isSubmitting}
+            <form
+              className={css.contacts_form}
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
             >
-              {isSubmitting ? (
-                <>
-                  <TailSpin
-                    height={18}
-                    width={18}
-                    color="currentColor"
-                    ariaLabel="loading"
-                    visible
-                  />
-                  WIRD GESENDET...
-                </>
-              ) : (
-                "NACHRICHT SENDEN"
-              )}
-            </button>
+              <div className={css.form_field}>
+                <label htmlFor="firstName">Vorname</label>
+
+                <input
+                  className={css.form_input}
+                  id="firstName"
+                  type="text"
+                  autoComplete="given-name"
+                  {...register("firstName")}
+                />
+
+                {errors.firstName && (
+                  <p className={css.form_error}>{errors.firstName.message}</p>
+                )}
+              </div>
+
+              <div className={css.form_field}>
+                <label htmlFor="lastName">Nachname</label>
+
+                <input
+                  className={css.form_input}
+                  id="lastName"
+                  type="text"
+                  autoComplete="family-name"
+                  {...register("lastName")}
+                />
+
+                {errors.lastName && (
+                  <p className={css.form_error}>{errors.lastName.message}</p>
+                )}
+              </div>
+
+              <div className={css.form_field}>
+                <label htmlFor="email">E-Mail</label>
+
+                <input
+                  className={css.form_input}
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  {...register("email")}
+                />
+
+                {errors.email && (
+                  <p className={css.form_error}>{errors.email.message}</p>
+                )}
+              </div>
+
+              <div className={css.form_field}>
+                <label htmlFor="confirmEmail">E-Mail Bestätigung</label>
+
+                <input
+                  className={css.form_input}
+                  id="confirmEmail"
+                  type="email"
+                  autoComplete="email"
+                  {...register("confirmEmail")}
+                />
+
+                {errors.confirmEmail && (
+                  <p className={css.form_error}>
+                    {errors.confirmEmail.message}
+                  </p>
+                )}
+              </div>
+
+              <div className={css.form_field}>
+                <label htmlFor="message">Nachricht</label>
+
+                <textarea
+                  className={css.form_textarea}
+                  id="message"
+                  rows={8}
+                  {...register("message")}
+                />
+
+                {errors.message && (
+                  <p className={css.form_error}>{errors.message.message}</p>
+                )}
+              </div>
+
+              <div className={css.form_actions}>
+                <button
+                  className={css.form_button}
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <TailSpin
+                        height={18}
+                        width={18}
+                        color="currentColor"
+                        ariaLabel="loading"
+                        visible
+                      />
+                      WIRD GESENDET...
+                    </>
+                  ) : (
+                    "NACHRICHT SENDEN"
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
-        </form>
+        </div>
       </div>
     </motion.section>
   );

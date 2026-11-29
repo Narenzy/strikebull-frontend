@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 
 import css from "./Team.module.css";
@@ -41,16 +40,23 @@ export default function Team() {
         </div>
 
         <article className={css.team_profile}>
-          <div className={css.team_image_wrapper}>
-            <Image
-              className={css.team_image}
-              src="/img/team/chernenko-dmytro.webp"
-              alt="Dmytro Chernenko, Cheftrainer beim Strikebull MMA Club"
-              width={900}
-              height={1200}
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 420px"
+          <picture className={css.team_image_wrapper}>
+            <source
+              media="(min-width: 1280px)"
+              srcSet="/img/team/chernenko-treiner.webp"
             />
-          </div>
+
+            <source
+              media="(min-width: 768px)"
+              srcSet="/img/team/chernenko-treiner.webp"
+            />
+
+            <img
+              className={css.team_image}
+              src="/img/team/chernenko-treiner.webp"
+              alt="Dmytro Chernenko, Cheftrainer beim Strikebull MMA Club"
+            />
+          </picture>
 
           <div className={css.team_content}>
             <div className={css.team_content_header}>
