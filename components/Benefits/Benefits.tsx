@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import css from "./Benefits.module.css";
 
@@ -8,18 +8,16 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.5,
+      staggerChildren: 0.15,
     },
   },
 };
 
 const itemVariants = {
   hidden: {
-    opacity: 0,
-    y: 40,
+    y: 20,
   },
   visible: {
-    opacity: 1,
     y: 0,
   },
 };
@@ -27,7 +25,7 @@ const itemVariants = {
 const benefits = [
   {
     title: "PROFESSIONELLE TRAINER",
-    text: "Erfahrene Coaches",
+    text: "Erfahrene MMA-Coaches",
   },
   {
     title: "MODERNE AUSSTATTUNG",
@@ -44,21 +42,29 @@ const benefits = [
 ];
 
 export default function Benefits() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className={css.benefits_section} id="benefits">
+    <section
+      className={css.benefits_section}
+      id="benefits"
+      aria-labelledby="benefits-title"
+    >
       <div className={`container ${css.benefits_container}`}>
         <p className={css.benefits_label}>UNSERE VORTEILE</p>
 
-        <h2 className={css.benefits_title}>WARUM STRIKEBULL?</h2>
+        <h2 className={css.benefits_title} id="benefits-title">
+          WARUM STRIKEBULL?
+        </h2>
 
         <p className={css.benefits_description}>
-          Modernes Coaching, hochwertige Ausstattung und eine Community, die
-          dich motiviert und voranbringt.
+          Professionelles MMA-Coaching, hochwertige Ausstattung und eine
+          Community, die dich motiviert und voranbringt.
         </p>
 
         <motion.ul
           variants={containerVariants}
-          initial="hidden"
+          initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true }}
           className={css.benefits_list}
@@ -66,19 +72,20 @@ export default function Benefits() {
           {benefits.map((benefit) => (
             <motion.li
               key={benefit.title}
-              variants={itemVariants}
+              variants={shouldReduceMotion ? undefined : itemVariants}
               transition={{
-                duration: 0.6,
+                duration: shouldReduceMotion ? 0 : 0.5,
                 ease: "easeOut",
               }}
               className={css.benefits_item}
             >
-              <div className={css.benefits_svg_wrapper}>
+              <div className={css.benefits_svg_wrapper} aria-hidden="true">
                 <svg
                   className={css.benefits_svg_circle}
                   width="32"
                   height="32"
                   aria-hidden="true"
+                  focusable="false"
                 >
                   <use href="/svg/sprite.svg#icon-ellipse" />
                 </svg>
@@ -88,6 +95,7 @@ export default function Benefits() {
                   width="32"
                   height="32"
                   aria-hidden="true"
+                  focusable="false"
                 >
                   <use href="/svg/sprite.svg#icon-check-benefits" />
                 </svg>

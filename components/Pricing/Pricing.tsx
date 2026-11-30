@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { pricingPlans } from "@/lib/data/pricing";
 import { useContactRequestStore } from "@/lib/store/contactRequestStore";
@@ -8,6 +8,8 @@ import { useContactRequestStore } from "@/lib/store/contactRequestStore";
 import css from "./Pricing.module.css";
 
 export default function Pricing() {
+  const shouldReduceMotion = useReducedMotion();
+
   const selectedPlanId = useContactRequestStore(
     (state) => state.selectedPlanId,
   );
@@ -22,25 +24,30 @@ export default function Pricing() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 100 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { y: 30 }}
+      whileInView={{ y: 0 }}
       transition={{
-        duration: 1,
+        duration: shouldReduceMotion ? 0 : 0.8,
         ease: "easeInOut",
       }}
       viewport={{ once: true }}
       className={css.pricing_section}
       id="pricing"
+      aria-labelledby="pricing-title"
     >
       <div className={`container ${css.pricing_container}`}>
         <div className={css.pricing_text_container}>
           <p className={css.pricing_label}>MITGLIEDSCHAFT</p>
-          <h2 className={css.pricing_title}>TARIFE</h2>
+
+          <h2 className={css.pricing_title} id="pricing-title">
+            TARIFE
+          </h2>
         </div>
 
         <div className={css.pricing_plans_container}>
           {pricingPlans.map((plan) => {
             const isActive = selectedPlanId === plan.id;
+            const planTitleId = `pricing-plan-${plan.id}`;
 
             const handlePlanSelect = () => {
               if (isActive) {
@@ -57,9 +64,9 @@ export default function Pricing() {
               setSelectedPlanId(plan.id);
               setRequestType("membership");
 
-              document
-                .getElementById("contacts")
-                ?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("contacts")?.scrollIntoView({
+                behavior: shouldReduceMotion ? "instant" : "smooth",
+              });
             };
 
             return (
@@ -68,9 +75,23 @@ export default function Pricing() {
                 className={`${css.pricing_plan_article} ${
                   isActive ? css.pricing_plan_active : ""
                 }`}
+                aria-labelledby={planTitleId}
+                tabIndex={0}
                 onClick={handlePlanSelect}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) {
+                    return;
+                  }
+
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handlePlanSelect();
+                  }
+                }}
               >
-                <h3 className={css.plans_title}>{plan.title}</h3>
+                <h3 className={css.plans_title} id={planTitleId}>
+                  {plan.title}
+                </h3>
 
                 <p className={css.plans_price}>{plan.price}</p>
 
@@ -84,6 +105,7 @@ export default function Pricing() {
                         width="16"
                         height="16"
                         aria-hidden="true"
+                        focusable="false"
                       >
                         <use href="/svg/sprite.svg#icon-check" />
                       </svg>
@@ -96,6 +118,8 @@ export default function Pricing() {
                 <button
                   type="button"
                   className={css.pricing_btn}
+                  aria-label={`Tarif wählen: ${plan.title}`}
+                  aria-controls="contacts"
                   onClick={(event) => {
                     event.stopPropagation();
                     handlePlanButtonClick();

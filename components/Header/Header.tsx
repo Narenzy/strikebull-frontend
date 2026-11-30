@@ -76,7 +76,11 @@ export default function Header() {
             </button>
           )}
 
-          <Link href="/" className={css.header_link} onClick={handleNavClick}>
+          <Link
+            href="/#hero"
+            className={css.header_link}
+            onClick={handleNavClick}
+          >
             Startseite
           </Link>
 

@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 
 import css from "./About.module.css";
 
 const aboutImages = [
   {
     src: "/img/about/about-1.webp",
-    alt: "MMA Training bei Strikebull MMA Club",
+    alt: "MMA-Training im Strikebull MMA Club",
   },
   {
     src: "/img/about/about-2.webp",
@@ -16,39 +17,44 @@ const aboutImages = [
   },
   {
     src: "/img/about/about-3.webp",
-    alt: "Strikebull MMA Club Atmosphäre",
+    alt: "Einblick in den Strikebull MMA Club",
   },
 ];
 
 export default function About() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { y: 30 }}
+      whileInView={{ y: 0 }}
       transition={{
-        duration: 1,
+        duration: shouldReduceMotion ? 0 : 0.8,
         ease: "easeInOut",
       }}
       viewport={{ once: true }}
       className={css.about_section}
       id="about"
+      aria-labelledby="about-title"
     >
       <div className={`container ${css.about_container}`}>
         <div className={css.about_wrapper}>
           <p className={css.about_text}>UNSERE GESCHICHTE</p>
 
-          <h2 className={css.about_title}>ÜBER UNSEREN CLUB</h2>
+          <h2 className={css.about_title} id="about-title">
+            ÜBER UNSEREN CLUB
+          </h2>
 
           <p className={css.about_description}>
-            Strikebull ist ein moderner MMA-Club für alle – von Anfängern bis
-            hin zu professionellen Athleten. Hochwertiges Coaching, eine
-            unterstützende Community und der Fokus auf persönliche
-            Weiterentwicklung stehen bei uns im Mittelpunkt.
+            Strikebull ist ein moderner MMA-Club in Chur für alle – von
+            Anfängern bis hin zu professionellen Athleten. Hochwertiges
+            Coaching, eine unterstützende Community und der Fokus auf
+            persönliche Weiterentwicklung stehen bei uns im Mittelpunkt.
           </p>
 
-          <a className={css.about_btn_learn} href="/more-info">
+          <Link className={css.about_btn_learn} href="/more-info">
             MEHR ERFAHREN
-          </a>
+          </Link>
         </div>
 
         <div className={css.about_gallery}>
@@ -61,6 +67,7 @@ export default function About() {
                 width={800}
                 height={600}
                 sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                loading="lazy"
               />
             </div>
           ))}

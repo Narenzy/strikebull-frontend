@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { InferType } from "yup";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { toast } from "sonner";
 import { TailSpin } from "react-loader-spinner";
 
@@ -17,6 +17,8 @@ import css from "./Contacts.module.css";
 type ContactFormData = InferType<typeof contactSchema>;
 
 export default function Contacts() {
+  const shouldReduceMotion = useReducedMotion();
+
   const selectedPlanId = useContactRequestStore(
     (state) => state.selectedPlanId,
   );
@@ -64,15 +66,16 @@ export default function Contacts() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 100 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { y: 30 }}
+      whileInView={{ y: 0 }}
       transition={{
-        duration: 1,
+        duration: shouldReduceMotion ? 0 : 0.8,
         ease: "easeInOut",
       }}
       viewport={{ once: true }}
       className={css.contacts_section}
       id="contacts"
+      aria-labelledby="contacts-title"
     >
       <div className={`container ${css.contacts_container}`}>
         <div className={css.contacts_layout}>
@@ -85,7 +88,7 @@ export default function Contacts() {
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              title="Standort des Strikebull MMA Clubs"
+              title="Standort des Strikebull MMA Clubs in Chur"
             />
           </div>
 
@@ -95,7 +98,9 @@ export default function Contacts() {
             <div className={css.contacts_info}>
               <p className={css.contacts_label}>KONTAKTIERE UNS</p>
 
-              <h2 className={css.contacts_title}>KONTAKT</h2>
+              <h2 className={css.contacts_title} id="contacts-title">
+                KONTAKT
+              </h2>
 
               <address className={css.contacts_address}>
                 <a
@@ -113,7 +118,7 @@ export default function Contacts() {
             </div>
 
             {selectedPlan && (
-              <div className={css.selected_plan}>
+              <div className={css.selected_plan} role="status">
                 <p className={css.selected_plan_label}>Ausgewählter Tarif</p>
 
                 <p className={css.selected_plan_value}>
@@ -125,6 +130,8 @@ export default function Contacts() {
             <form
               className={css.contacts_form}
               onSubmit={handleSubmit(onSubmit)}
+              aria-label="Kontaktformular des Strikebull MMA Clubs"
+              aria-busy={isSubmitting}
               noValidate
             >
               <div className={css.form_field}>
@@ -135,11 +142,17 @@ export default function Contacts() {
                   id="firstName"
                   type="text"
                   autoComplete="given-name"
+                  aria-invalid={!!errors.firstName}
+                  aria-describedby={
+                    errors.firstName ? "firstName-error" : undefined
+                  }
                   {...register("firstName")}
                 />
 
                 {errors.firstName && (
-                  <p className={css.form_error}>{errors.firstName.message}</p>
+                  <p className={css.form_error} id="firstName-error">
+                    {errors.firstName.message}
+                  </p>
                 )}
               </div>
 
@@ -151,11 +164,17 @@ export default function Contacts() {
                   id="lastName"
                   type="text"
                   autoComplete="family-name"
+                  aria-invalid={!!errors.lastName}
+                  aria-describedby={
+                    errors.lastName ? "lastName-error" : undefined
+                  }
                   {...register("lastName")}
                 />
 
                 {errors.lastName && (
-                  <p className={css.form_error}>{errors.lastName.message}</p>
+                  <p className={css.form_error} id="lastName-error">
+                    {errors.lastName.message}
+                  </p>
                 )}
               </div>
 
@@ -167,11 +186,15 @@ export default function Contacts() {
                   id="email"
                   type="email"
                   autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   {...register("email")}
                 />
 
                 {errors.email && (
-                  <p className={css.form_error}>{errors.email.message}</p>
+                  <p className={css.form_error} id="email-error">
+                    {errors.email.message}
+                  </p>
                 )}
               </div>
 
@@ -183,11 +206,15 @@ export default function Contacts() {
                   id="confirmEmail"
                   type="email"
                   autoComplete="email"
+                  aria-invalid={!!errors.confirmEmail}
+                  aria-describedby={
+                    errors.confirmEmail ? "confirmEmail-error" : undefined
+                  }
                   {...register("confirmEmail")}
                 />
 
                 {errors.confirmEmail && (
-                  <p className={css.form_error}>
+                  <p className={css.form_error} id="confirmEmail-error">
                     {errors.confirmEmail.message}
                   </p>
                 )}
@@ -200,11 +227,17 @@ export default function Contacts() {
                   className={css.form_textarea}
                   id="message"
                   rows={8}
+                  aria-invalid={!!errors.message}
+                  aria-describedby={
+                    errors.message ? "message-error" : undefined
+                  }
                   {...register("message")}
                 />
 
                 {errors.message && (
-                  <p className={css.form_error}>{errors.message.message}</p>
+                  <p className={css.form_error} id="message-error">
+                    {errors.message.message}
+                  </p>
                 )}
               </div>
 
@@ -216,13 +249,17 @@ export default function Contacts() {
                 >
                   {isSubmitting ? (
                     <>
-                      <TailSpin
-                        height={18}
-                        width={18}
-                        color="currentColor"
-                        ariaLabel="loading"
-                        visible
-                      />
+                      {!shouldReduceMotion && (
+                        <span aria-hidden="true">
+                          <TailSpin
+                            height={18}
+                            width={18}
+                            color="currentColor"
+                            ariaLabel="loading"
+                            visible
+                          />
+                        </span>
+                      )}
                       WIRD GESENDET...
                     </>
                   ) : (

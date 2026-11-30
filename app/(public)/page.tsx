@@ -10,7 +10,7 @@ import Contacts from "@/components/Contacts/Contacts";
 
 export default function HomePage() {
   return (
-    <>
+    <main>
       <Hero />
       <About />
       <Programs />
@@ -20,6 +20,6 @@ export default function HomePage() {
       <FreeTrial />
       <Pricing />
       <Contacts />
-    </>
+    </main>
   );
 }

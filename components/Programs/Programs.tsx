@@ -1,54 +1,64 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import css from "./Programs.module.css";
 
 export default function Programs() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { y: 30 }}
+      whileInView={{ y: 0 }}
       transition={{
-        duration: 1,
+        duration: shouldReduceMotion ? 0 : 0.8,
         ease: "easeInOut",
       }}
       viewport={{ once: true }}
       className={css.programs_section}
       id="programs"
+      aria-labelledby="programs-title"
     >
       <div className={`container ${css.programs_container}`}>
         <div className={css.programs_heading}>
           <p className={css.programs_label}>TRAINING BEI STRIKEBULL</p>
 
-          <h2 className={css.programs_title}>MMA TRAINING</h2>
+          <h2 className={css.programs_title} id="programs-title">
+            MMA TRAINING
+          </h2>
         </div>
 
-        <article className={css.programs_content}>
+        <article
+          className={css.programs_content}
+          aria-labelledby="programs-subtitle"
+        >
           <picture className={css.programs_image_wrapper}>
             <img
               className={css.programs_image}
               src="/img/programs/programs-training.webp"
               alt="MMA-Training beim Strikebull MMA Club"
+              loading="lazy"
+              decoding="async"
             />
           </picture>
 
           <div className={css.programs_info}>
             <p className={css.programs_category}>MIXED MARTIAL ARTS</p>
 
-            <h3 className={css.programs_subtitle}>
+            <h3 className={css.programs_subtitle} id="programs-subtitle">
               KOMPLETTES TRAINING FÜR KÖRPER UND TECHNIK
             </h3>
 
             <p className={css.programs_description}>
               MMA verbindet verschiedene Kampfsportdisziplinen zu einem
-              vielseitigen und anspruchsvollen Training. Bei Strikebull lernst
-              du Schlagtechniken, Tritte, Clinch, Takedowns und Bodenkampf
-              strukturiert und praxisnah.
+              vielseitigen und anspruchsvollen Training. Bei Strikebull in Chur
+              lernst du Schlagtechniken, Tritte, Clinch, Takedowns und
+              Bodenkampf strukturiert und praxisnah.
             </p>
 
             <p className={css.programs_description}>
-              Das Training eignet sich sowohl für Einsteiger als auch für
+              Das MMA-Training eignet sich sowohl für Einsteiger als auch für
               Fortgeschrittene. Neben Technik und Koordination entwickelst du
               Kraft, Ausdauer, Beweglichkeit und mentale Belastbarkeit.
             </p>

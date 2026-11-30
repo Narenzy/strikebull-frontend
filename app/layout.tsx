@@ -22,24 +22,43 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://strikebull.ch"),
 
   title: {
-    default: "Strikebull MMA Club Chur",
+    default: "Strikebull MMA Club Chur – MMA & Kampfsport",
     template: "%s | Strikebull MMA Club",
   },
 
   description:
-    "MMA Training in Chur für Einsteiger und Fortgeschrittene. Probetraining und Mitgliedschaften beim Strikebull MMA Club.",
+    "MMA Training in Chur für Einsteiger und Fortgeschrittene. Entdecke den Strikebull MMA Club und melde dich für ein Probetraining an.",
 
   alternates: {
     canonical: "/",
   },
 
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
   openGraph: {
-    title: "Strikebull MMA Club Chur",
-    description: "MMA Training in Chur für Einsteiger und Fortgeschrittene.",
+    title: "Strikebull MMA Club Chur – MMA & Kampfsport",
+    description:
+      "MMA Training in Chur für Einsteiger und Fortgeschrittene. Melde dich für ein Probetraining an.",
     url: "https://strikebull.ch",
     siteName: "Strikebull MMA Club",
     locale: "de_CH",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Strikebull MMA Club Chur – MMA & Kampfsport",
+    description: "MMA Training in Chur für Einsteiger und Fortgeschrittene.",
   },
 };
 

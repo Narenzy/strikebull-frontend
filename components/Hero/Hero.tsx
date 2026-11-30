@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { useContactRequestStore } from "@/lib/store/contactRequestStore";
 
 import css from "./Hero.module.css";
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   const setSelectedPlanId = useContactRequestStore(
     (state) => state.setSelectedPlanId,
   );
@@ -22,28 +24,17 @@ export default function Hero() {
   };
 
   return (
-    <motion.section
+    <section
       className={css.hero_section}
       id="hero"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{
-        duration: 0.9,
-        ease: "easeOut",
-      }}
+      aria-labelledby="hero-title"
     >
       <motion.picture
         className={css.hero_background}
-        initial={{
-          opacity: 0,
-          scale: 1.03,
-        }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-        }}
+        initial={shouldReduceMotion ? false : { scale: 1.03 }}
+        animate={{ scale: 1 }}
         transition={{
-          duration: 1.2,
+          duration: shouldReduceMotion ? 0 : 1.2,
           ease: "easeOut",
         }}
       >
@@ -63,37 +54,36 @@ export default function Hero() {
           srcSet="/img/hero/strikebull-mobile1x.webp 1x, /img/hero/strikebull-mobile2x.webp 2x"
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
         />
       </motion.picture>
 
-      <motion.div
-        className={css.hero_overlay}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: 1,
-          delay: 0.15,
-          ease: "easeOut",
-        }}
-      />
+      <div className={css.hero_overlay} aria-hidden="true" />
 
       <div className={`container ${css.hero_container}`}>
         <div className={css.hero_content}>
-          <h1 className={css.hero_title}>Strikebull MMA Club</h1>
+          <h1 className={css.hero_title} id="hero-title">
+            Strikebull MMA Club Chur
+          </h1>
 
           <motion.div
             className={css.hero_action}
-            initial={{
-              opacity: 0,
-              y: 36,
-            }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    y: 36,
+                  }
+            }
             animate={{
               opacity: 1,
               y: 0,
             }}
             transition={{
-              duration: 0.7,
-              delay: 0.5,
+              duration: shouldReduceMotion ? 0 : 0.7,
+              delay: shouldReduceMotion ? 0 : 0.5,
               ease: "easeOut",
             }}
           >
@@ -101,13 +91,16 @@ export default function Hero() {
               href="#contacts"
               className={css.hero_btn_book}
               onClick={handleFreeTrialClick}
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             >
               GRATIS PROBETRAINING
             </motion.a>
 
-            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}>
+            <motion.div
+              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+            >
               <Link href="/more-info" className={css.hero_btn_learn}>
                 CLUB ENTDECKEN
               </Link>
@@ -115,6 +108,6 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

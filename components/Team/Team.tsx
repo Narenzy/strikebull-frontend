@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import css from "./Team.module.css";
 
@@ -20,41 +20,41 @@ const experience = [
 ];
 
 export default function Team() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 80 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { y: 30 }}
+      whileInView={{ y: 0 }}
       transition={{
-        duration: 1,
+        duration: shouldReduceMotion ? 0 : 0.8,
         ease: "easeInOut",
       }}
       viewport={{ once: true }}
       id="team"
       className={css.team_section}
+      aria-labelledby="team-title"
     >
       <div className={`container ${css.team_container}`}>
         <div className={css.team_heading}>
           <p className={css.team_label}>DAS TEAM HINTER STRIKEBULL</p>
 
-          <h2 className={css.team_title}>UNSER TEAM</h2>
+          <h2 className={css.team_title} id="team-title">
+            UNSER TEAM
+          </h2>
         </div>
 
-        <article className={css.team_profile}>
+        <article
+          className={css.team_profile}
+          aria-labelledby="team-member-name"
+        >
           <picture className={css.team_image_wrapper}>
-            <source
-              media="(min-width: 1280px)"
-              srcSet="/img/team/chernenko-treiner.webp"
-            />
-
-            <source
-              media="(min-width: 768px)"
-              srcSet="/img/team/chernenko-treiner.webp"
-            />
-
             <img
               className={css.team_image}
               src="/img/team/chernenko-treiner.webp"
               alt="Dmytro Chernenko, Cheftrainer beim Strikebull MMA Club"
+              loading="lazy"
+              decoding="async"
             />
           </picture>
 
@@ -62,16 +62,18 @@ export default function Team() {
             <div className={css.team_content_header}>
               <p className={css.team_role}>CHEFTRAINER / MMA TRAINER</p>
 
-              <h3 className={css.team_member_name}>DMYTRO CHERNENKO</h3>
+              <h3 className={css.team_member_name} id="team-member-name">
+                DMYTRO CHERNENKO
+              </h3>
             </div>
 
             <div className={css.team_text_block}>
               <p className={css.team_description}>
                 Dmytro Chernenko verfügt über umfangreiche Erfahrung im
-                Kampfsport und im Wettkampfumfeld. Als Cheftrainer begleitet er
-                Athleten auf unterschiedlichen Leistungsstufen und verbindet
-                technische Präzision mit einem strukturierten,
-                praxisorientierten Trainingsansatz.
+                Kampfsport und im Wettkampfumfeld. Als Cheftrainer des
+                Strikebull MMA Clubs begleitet er Athleten auf unterschiedlichen
+                Leistungsstufen und verbindet technische Präzision mit einem
+                strukturierten, praxisorientierten Trainingsansatz.
               </p>
 
               <p className={css.team_description}>
@@ -86,6 +88,7 @@ export default function Team() {
               {experience.map((item) => (
                 <div className={css.team_stat} key={item.label}>
                   <span className={css.team_stat_value}>{item.value}</span>
+
                   <span className={css.team_stat_label}>{item.label}</span>
                 </div>
               ))}
