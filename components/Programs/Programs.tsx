@@ -36,7 +36,7 @@ export default function Programs() {
           <picture className={css.programs_image_wrapper}>
             <img
               className={css.programs_image}
-              src="/img/programs/programs-training.webp"
+              src="/img/programs/program-mma.webp"
               alt="MMA-Training beim Strikebull MMA Club"
               loading="lazy"
               decoding="async"
