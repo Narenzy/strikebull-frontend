@@ -27,15 +27,14 @@ export const metadata: Metadata = {
   },
 
   description:
-    "MMA Training in Chur für Einsteiger und Fortgeschrittene. Entdecke den Strikebull MMA Club und melde dich für ein Probetraining an.",
+    "MMA-Training in Chur für Einsteiger und Fortgeschrittene. Entdecke den Strikebull MMA Club und melde dich für ein kostenloses Probetraining an.",
 
-  alternates: {
-    canonical: "/",
-  },
+  applicationName: "Strikebull MMA Club",
 
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -47,9 +46,10 @@ export const metadata: Metadata = {
 
   openGraph: {
     title: "Strikebull MMA Club Chur – MMA & Kampfsport",
+
     description:
-      "MMA Training in Chur für Einsteiger und Fortgeschrittene. Melde dich für ein Probetraining an.",
-    url: "https://strikebull.ch",
+      "MMA-Training in Chur für Einsteiger und Fortgeschrittene. Jetzt kostenloses Probetraining buchen.",
+
     siteName: "Strikebull MMA Club",
     locale: "de_CH",
     type: "website",
@@ -57,8 +57,11 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
+
     title: "Strikebull MMA Club Chur – MMA & Kampfsport",
-    description: "MMA Training in Chur für Einsteiger und Fortgeschrittene.",
+
+    description:
+      "MMA-Training in Chur. Jetzt kostenloses Probetraining buchen.",
   },
 };
 
@@ -68,7 +71,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="de" className={`${inter.variable} ${roboto.variable}`}>
+    <html lang="de-CH" className={`${inter.variable} ${roboto.variable}`}>
       <body>
         {children}
 
