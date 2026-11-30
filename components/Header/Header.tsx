@@ -51,7 +51,7 @@ export default function Header() {
           aria-label="Strikebull MMA Club Startseite"
         >
           <Image
-            src="/svg/bull-logo.svg"
+            src="/svg/bull-mark.svg"
             alt="Strikebull MMA Club"
             width={120}
             height={60}

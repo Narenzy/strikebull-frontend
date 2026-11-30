@@ -29,8 +29,12 @@
 
 .header_logo {
   display: block;
-  width: 120px;
-  height: 50px;
+
+  width: auto;
+  height: 48px;
+
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 /* Navigation */
