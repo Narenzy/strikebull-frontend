@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
 import { useContactRequestStore } from "@/lib/store/contactRequestStore";
@@ -29,15 +28,7 @@ export default function Hero() {
       id="hero"
       aria-labelledby="hero-title"
     >
-      <motion.picture
-        className={css.hero_background}
-        initial={shouldReduceMotion ? false : { scale: 1.03 }}
-        animate={{ scale: 1 }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 1.2,
-          ease: "easeOut",
-        }}
-      >
+      <picture className={css.hero_background}>
         <source
           media="(min-width: 1280px)"
           srcSet="/img/hero/strikebull-hero-desktop1x.webp 1x, /img/hero/strikebull-hero-desktop2x.webp 2x"
@@ -57,7 +48,7 @@ export default function Hero() {
           fetchPriority="high"
           loading="eager"
         />
-      </motion.picture>
+      </picture>
 
       <div className={css.hero_overlay} aria-hidden="true" />
 
@@ -67,45 +58,21 @@ export default function Hero() {
             Strikebull MMA Club Chur
           </h1>
 
-          <motion.div
-            className={css.hero_action}
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 36,
-                  }
-            }
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.7,
-              delay: shouldReduceMotion ? 0 : 0.5,
-              ease: "easeOut",
-            }}
-          >
+          <div className={css.hero_action}>
             <motion.a
               href="#contacts"
               className={css.hero_btn_book}
               onClick={handleFreeTrialClick}
-              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              initial={{ opacity: 1, y: 0 }}
+              animate={shouldReduceMotion ? { y: 0 } : { y: [12, 0] }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.4,
+                ease: "easeOut",
+              }}
             >
               GRATIS PROBETRAINING
             </motion.a>
-
-            <motion.div
-              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-            >
-              <Link href="/more-info" className={css.hero_btn_learn}>
-                CLUB ENTDECKEN
-              </Link>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

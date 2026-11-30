@@ -40,7 +40,6 @@
 .hero_overlay {
   position: absolute;
   inset: 0;
-
   z-index: 1;
 
   background: linear-gradient(
@@ -62,10 +61,8 @@
   display: flex;
 
   width: 100%;
-  min-height: calc(100svh - 64px);
 
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-block: 16px;
 }
 
 /* Content */
@@ -100,30 +97,29 @@
 .hero_action {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
+
   width: 100%;
 
   margin-top: auto;
-  margin-inline: auto;
-
-  transform: translateY(-20px);
+  margin-bottom: 20px;
 }
 
-/* Buttons */
+/* Button */
 
-.hero_btn_book,
-.hero_btn_learn {
+.hero_btn_book {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   width: 100%;
-  height: 36px;
+  min-height: 36px;
 
-  padding-inline: 24px;
+  padding: 10px 24px;
 
   border-radius: 50px;
+
+  color: var(--color-text);
+  background-color: var(--color-accent-red);
 
   font-size: 11px;
   font-weight: 700;
@@ -135,46 +131,25 @@
 
   transition:
     background-color 250ms ease,
-    color 250ms ease,
     transform 180ms ease,
     box-shadow 250ms ease;
-}
-
-.hero_btn_book {
-  color: var(--color-text);
-  background-color: var(--color-accent-red);
-}
-
-.hero_btn_learn {
-  color: #000;
-  background-color: #969696eb;
 }
 
 /* Hover */
 
 @media (hover: hover) {
-  .hero_btn_book:hover,
-  .hero_btn_learn:hover {
-    transform: translateY(-3px);
-  }
-
   .hero_btn_book:hover {
     background-color: var(--color-hover-red);
 
+    transform: translateY(-3px);
+
     box-shadow: 0 10px 28px rgba(196, 31, 38, 0.28);
-  }
-
-  .hero_btn_learn:hover {
-    background-color: #ddd;
-
-    box-shadow: 0 10px 28px rgba(255, 255, 255, 0.12);
   }
 }
 
 /* Focus */
 
-.hero_btn_book:focus-visible,
-.hero_btn_learn:focus-visible {
+.hero_btn_book:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
@@ -183,11 +158,7 @@
 
 .hero_btn_book:active {
   background-color: var(--color-hover-red);
-  transform: scale(0.98);
-}
 
-.hero_btn_learn:active {
-  background-color: #ddd;
   transform: scale(0.98);
 }
 
@@ -201,7 +172,6 @@
   }
 
   .hero_background_image {
-    object-fit: cover;
     object-position: center;
   }
 
@@ -212,29 +182,19 @@
 
   .hero_action {
     flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-start;
 
-    gap: 24px;
-
-    width: 100%;
-
-    margin-top: auto;
-    margin-inline: 0;
+    margin-bottom: 0;
 
     padding-inline: 6%;
     padding-bottom: 28px;
-
-    transform: none;
   }
 
-  .hero_btn_book,
-  .hero_btn_learn {
+  .hero_btn_book {
     width: auto;
     min-width: 220px;
     max-width: 260px;
 
-    height: auto;
     padding: 14px 24px;
 
     font-size: 13px;
@@ -244,51 +204,33 @@
 /* Desktop */
 
 @media screen and (min-width: 1280px) {
-  .hero_background {
-    height: 100%;
-
-    transform: none;
-  }
-
-  .hero_background_image {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-  }
-
   .hero_container {
     padding-top: 56px;
     padding-bottom: 48px;
   }
 
   .hero_action {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-
-    gap: 32px;
-
-    width: 100%;
-
-    margin-top: auto;
-    margin-inline: 0;
-
     padding-inline: 8%;
     padding-bottom: 36px;
-
-    transform: none;
   }
 
-  .hero_btn_book,
-  .hero_btn_learn {
-    width: auto;
+  .hero_btn_book {
     min-width: 250px;
     max-width: 280px;
 
     padding: 15px 28px;
+  }
+}
 
-    font-size: 13px;
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero_btn_book {
+    transition: none;
+  }
+
+  .hero_btn_book:hover,
+  .hero_btn_book:active {
+    transform: none;
   }
 }
