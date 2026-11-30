@@ -14,6 +14,7 @@ export const sportsClubSchema = {
 
   telephone: "+41799032532",
   email: "info@strikebull.ch",
+  priceRange: "CHF 200–450",
 
   address: {
     "@type": "PostalAddress",
