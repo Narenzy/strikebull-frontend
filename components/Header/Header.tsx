@@ -45,7 +45,7 @@ export default function Header() {
     >
       <div className={`container ${css.header_container}`}>
         <Link
-          href="/"
+          href="/#hero"
           className={css.logo}
           onClick={handleNavClick}
           aria-label="Strikebull MMA Club Startseite"

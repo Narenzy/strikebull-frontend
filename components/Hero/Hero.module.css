@@ -5,40 +5,50 @@
 
   display: flex;
 
-  min-height: 100svh;
+  min-height: calc(100svh - 65px);
 
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.12) 0%,
-      rgba(0, 0, 0, 0.04) 45%,
-      rgba(0, 0, 0, 0.28) 100%
-    ),
-    image-set(
-      url("/img/hero/strikebull-mobile1x.webp") 1x,
-      url("/img/hero/strikebull-mobile2x.webp") 2x
-    );
-
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-color: #111;
 }
 
-/* Soft center glow */
+/* Background */
 
-.hero_section::after {
+.hero_background {
   position: absolute;
   inset: 0;
 
-  background: radial-gradient(
-    circle at center,
-    rgba(214, 183, 122, 0.08) 0%,
-    transparent 44%
-  );
+  display: block;
 
-  content: "";
+  width: 100%;
+  height: calc(100% + 15px);
+
+  transform: translateY(-56px);
+}
+
+.hero_background_image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Overlay */
+
+.hero_overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.06) 0%,
+    rgba(0, 0, 0, 0.02) 55%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
 
   pointer-events: none;
 }
@@ -47,12 +57,15 @@
 
 .hero_container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 
   display: flex;
 
   width: 100%;
-  padding-block: 48px;
+  min-height: calc(100svh - 64px);
+
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
 /* Content */
@@ -60,43 +73,26 @@
 .hero_content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
 
   width: 100%;
 }
 
-/* Title */
+/* Hidden H1 */
 
 .hero_title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  position: absolute;
 
-  padding-top: 20px;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
 
-  font-size: 28px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-align: center;
-}
+  overflow: hidden;
+  white-space: nowrap;
 
-.hero_title_left,
-.hero_title_right {
-  position: relative;
+  border: 0;
 
-  color: transparent;
-
-  background: linear-gradient(180deg, #f2dfb3 0%, #d4b16a 45%, #9d7436 100%);
-
-  background-clip: text;
-  -webkit-background-clip: text;
-
-  text-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.75),
-    0 0 16px rgba(212, 177, 106, 0.16);
+  clip-path: inset(50%);
 }
 
 /* Actions */
@@ -104,11 +100,14 @@
 .hero_action {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
 
   margin-top: auto;
-  padding-bottom: 32px;
+  margin-inline: auto;
+
+  transform: translateY(-20px);
 }
 
 /* Buttons */
@@ -120,15 +119,16 @@
   justify-content: center;
 
   width: 100%;
-  max-width: 286px;
-  min-height: 44px;
-  padding: 12px 18px;
+  height: 36px;
+
+  padding-inline: 24px;
 
   border-radius: 50px;
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
 
   cursor: pointer;
@@ -147,7 +147,7 @@
 
 .hero_btn_learn {
   color: #000;
-  background-color: #d8d8d8;
+  background-color: #969696eb;
 }
 
 /* Hover */
@@ -165,7 +165,7 @@
   }
 
   .hero_btn_learn:hover {
-    background-color: #fff;
+    background-color: #ddd;
 
     box-shadow: 0 10px 28px rgba(255, 255, 255, 0.12);
   }
@@ -181,85 +181,51 @@
 
 /* Active */
 
-.hero_btn_book:active,
+.hero_btn_book:active {
+  background-color: var(--color-hover-red);
+  transform: scale(0.98);
+}
+
 .hero_btn_learn:active {
+  background-color: #ddd;
   transform: scale(0.98);
 }
 
 /* Tablet */
 
 @media screen and (min-width: 768px) {
-  .hero_section {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.1) 0%,
-        rgba(0, 0, 0, 0.03) 48%,
-        rgba(0, 0, 0, 0.24) 100%
-      ),
-      image-set(
-        url("/img/hero/strikebull-tablet1x.webp") 1x,
-        url("/img/hero/strikebull-tablet2x.webp") 2x
-      );
+  .hero_background {
+    height: 100%;
+
+    transform: none;
+  }
+
+  .hero_background_image {
+    object-fit: cover;
+    object-position: center;
   }
 
   .hero_container {
-    padding-block: 56px;
-  }
-
-  .hero_title {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 110px;
-
-    width: 100%;
-    padding-top: 30px;
-
-    font-size: 40px;
-    text-align: left;
-  }
-
-  .hero_title_left,
-  .hero_title_right {
-    width: auto;
-  }
-
-  .hero_title_left::after,
-  .hero_title_right::before {
-    position: absolute;
-    top: 50%;
-
-    width: 54px;
-    height: 1px;
-
-    background: linear-gradient(90deg, transparent, rgba(214, 183, 122, 0.7));
-
-    content: "";
-  }
-
-  .hero_title_left::after {
-    right: -70px;
-  }
-
-  .hero_title_right::before {
-    left: -70px;
-
-    transform: rotate(180deg);
-  }
-
-  .hero_title_right {
-    text-align: right;
+    padding-top: 48px;
+    padding-bottom: 40px;
   }
 
   .hero_action {
     flex-direction: row;
-    justify-content: center;
-    gap: 110px;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
 
     width: 100%;
 
-    padding-bottom: 76px;
+    margin-top: auto;
+    margin-inline: 0;
+
+    padding-inline: 6%;
+    padding-bottom: 28px;
+
+    transform: none;
   }
 
   .hero_btn_book,
@@ -268,6 +234,7 @@
     min-width: 220px;
     max-width: 260px;
 
+    height: auto;
     padding: 14px 24px;
 
     font-size: 13px;
@@ -277,60 +244,46 @@
 /* Desktop */
 
 @media screen and (min-width: 1280px) {
-  .hero_section {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.08) 0%,
-        rgba(0, 0, 0, 0.02) 50%,
-        rgba(0, 0, 0, 0.2) 100%
-      ),
-      image-set(
-        url("/img/hero/strikebull-hero1x.webp") 1x,
-        url("/img/hero/strikebull-hero2x.webp") 2x
-      );
+  .hero_background {
+    height: 100%;
+
+    transform: none;
+  }
+
+  .hero_background_image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
   }
 
   .hero_container {
-    padding-block: 64px;
-  }
-
-  .hero_title {
-    gap: 180px;
-
-    padding-top: 36px;
-
-    font-size: 52px;
-  }
-
-  .hero_title_left,
-  .hero_title_right {
-    text-shadow:
-      0 4px 14px rgba(0, 0, 0, 0.78),
-      0 0 18px rgba(214, 183, 122, 0.2);
-  }
-
-  .hero_title_left::after,
-  .hero_title_right::before {
-    width: 74px;
-  }
-
-  .hero_title_left::after {
-    right: -98px;
-  }
-
-  .hero_title_right::before {
-    left: -98px;
+    padding-top: 56px;
+    padding-bottom: 48px;
   }
 
   .hero_action {
-    gap: 180px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
 
-    padding-bottom: 110px;
+    gap: 32px;
+
+    width: 100%;
+
+    margin-top: auto;
+    margin-inline: 0;
+
+    padding-inline: 8%;
+    padding-bottom: 36px;
+
+    transform: none;
   }
 
   .hero_btn_book,
   .hero_btn_learn {
+    width: auto;
     min-width: 250px;
     max-width: 280px;
 
