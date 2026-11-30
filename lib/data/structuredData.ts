@@ -8,7 +8,7 @@ export const sportsClubSchema = {
   description:
     "MMA-Training in Chur für Einsteiger und Fortgeschrittene. Professionelles Training in Mixed Martial Arts.",
 
-  url: "https://strikebull.ch",
+  url: "https://strikebull.ch/",
 
   image: "https://strikebull.ch/opengraph-image.png",
 
@@ -26,6 +26,4 @@ export const sportsClubSchema = {
 
   hasMap:
     "https://www.google.com/maps/search/?api=1&query=Masanserstrasse+205+7000+Chur",
-
-  sport: "Mixed Martial Arts",
 };
