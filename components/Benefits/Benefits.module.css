@@ -52,6 +52,8 @@
   gap: 16px;
 }
 
+/* Benefits item */
+
 .benefits_item {
   position: relative;
 
@@ -69,8 +71,8 @@
   background-color: #151515;
 
   transition:
-    transform 300ms ease,
-    background-color 300ms ease;
+    translate 450ms ease,
+    background-color 450ms ease;
 }
 
 /* Red accent */
@@ -147,7 +149,7 @@
 
 @media (hover: hover) {
   .benefits_item:hover {
-    transform: translateY(-5px);
+    translate: 0 -5px;
 
     background-color: #1b1b1b;
   }
@@ -237,5 +239,17 @@
 
   .benefits_text {
     font-size: 15px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .benefits_item {
+    transition: none;
+  }
+
+  .benefits_item:hover {
+    translate: none;
   }
 }

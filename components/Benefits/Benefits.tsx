@@ -1,24 +1,31 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import type { Variants } from "motion/react";
 
 import css from "./Benefits.module.css";
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.4,
     },
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: {
-    y: 20,
+    opacity: 0,
+    y: 25,
   },
   visible: {
+    opacity: 1,
     y: 0,
+    transition: {
+      duration: 1.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
@@ -66,17 +73,16 @@ export default function Benefits() {
           variants={containerVariants}
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{
+            once: true,
+            amount: 0.4,
+          }}
           className={css.benefits_list}
         >
           {benefits.map((benefit) => (
             <motion.li
               key={benefit.title}
               variants={shouldReduceMotion ? undefined : itemVariants}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.5,
-                ease: "easeOut",
-              }}
               className={css.benefits_item}
             >
               <div className={css.benefits_svg_wrapper} aria-hidden="true">
