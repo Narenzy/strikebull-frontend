@@ -70,17 +70,21 @@ export default function Team() {
             <div className={css.team_text_block}>
               <p className={css.team_description}>
                 Dmytro Chernenko verfügt über umfangreiche Erfahrung im
-                Kampfsport und im Wettkampfumfeld. Als Cheftrainer des
-                Strikebull MMA Clubs begleitet er Athleten auf unterschiedlichen
+                Kampfsport und im Wettkampfumfeld, sowohl als Trainer als auch
+                als Ringrichter und Punktrichter. Als Cheftrainer des Strikebull
+                MMA Clubs begleitet er Athleten auf unterschiedlichen
                 Leistungsstufen und verbindet technische Präzision mit einem
-                strukturierten, praxisorientierten Trainingsansatz.
+                strukturierten, praxisorientierten Trainingsansatz. Seine
+                Erfahrung als Ringrichter und Punktrichter ermöglicht ihm ein
+                tiefgreifendes Verständnis von Wettkampfregeln, taktischen
+                Entscheidungen und der Bewertung sportlicher Leistungen.
               </p>
 
               <p className={css.team_description}>
                 Sein Fokus liegt auf der Entwicklung von Technik, Disziplin,
                 körperlicher Vorbereitung und taktischem Verständnis. Dadurch
-                schafft er ein Trainingsumfeld für Einsteiger und
-                fortgeschrittene Sportler.
+                schafft er ein professionelles Trainingsumfeld für Einsteiger
+                und fortgeschrittene Sportler.
               </p>
             </div>
 
