@@ -34,9 +34,21 @@ export default function Programs() {
           aria-labelledby="programs-subtitle"
         >
           <picture className={css.programs_image_wrapper}>
+            <source
+              media="(min-width: 1280px)"
+              srcSet="/img/programs/program-mma-desktop.webp"
+              type="image/webp"
+            />
+
+            <source
+              media="(min-width: 768px)"
+              srcSet="/img/programs/program-mma-tablet.webp"
+              type="image/webp"
+            />
+
             <img
               className={css.programs_image}
-              src="/img/programs/program-mma.webp"
+              src="/img/programs/program-mma-mobile.webp"
               alt="MMA-Training beim Strikebull MMA Club"
               loading="lazy"
               decoding="async"
