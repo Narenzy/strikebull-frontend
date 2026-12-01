@@ -1,13 +1,24 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import type { MouseEvent } from "react";
 
 import css from "./Header.module.css";
-import Link from "next/link";
+
+const navigation = [
+  { label: "Startseite", id: "hero" },
+  { label: "Über uns", id: "about" },
+  { label: "Programme", id: "programs" },
+  { label: "Trainingsplan", id: "classes" },
+  { label: "Kontakt", id: "contacts" },
+];
 
 export default function Header() {
+  const pathname = usePathname();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -24,30 +35,59 @@ export default function Header() {
 
     return () => {
       document.body.style.overflow = "";
+
       mobileMedia.removeEventListener("change", updateBodyScroll);
     };
   }, [isMenuOpen]);
 
-  const handleNavClick = () => {
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
     setIsMenuOpen(false);
+
+    document.body.style.overflow = "";
+
+    if (pathname !== "/") return;
+
+    const section = document.getElementById(sectionId);
+
+    if (!section) return;
+
+    event.preventDefault();
+
+    requestAnimationFrame(() => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (sectionId === "hero") {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? "instant" : "smooth",
+        });
+      } else {
+        section.scrollIntoView({
+          behavior: prefersReducedMotion ? "instant" : "smooth",
+          block: "start",
+        });
+      }
+
+      window.history.replaceState(null, "", `/#${sectionId}`);
+    });
   };
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 1,
-        ease: "easeInOut",
-      }}
-      className={css.header}
-      id="home"
-    >
+    <header className={css.header} id="home">
       <div className={`container ${css.header_container}`}>
         <Link
           href="/#hero"
           className={css.logo}
-          onClick={handleNavClick}
+          onClick={(event) => handleNavClick(event, "hero")}
           aria-label="Strikebull MMA Club Startseite"
         >
           <Image
@@ -63,65 +103,36 @@ export default function Header() {
         <nav
           id="main-navigation"
           className={`${css.nav} ${isMenuOpen ? css.open : ""}`}
-          aria-label="Main navigation"
+          aria-label="Hauptnavigation"
         >
           {isMenuOpen && (
             <button
               type="button"
               className={css.close_button}
-              aria-label="Close navigation"
+              aria-label="Navigation schliessen"
               onClick={() => setIsMenuOpen(false)}
             >
               ✕
             </button>
           )}
 
-          <Link
-            href="/#hero"
-            className={css.header_link}
-            onClick={handleNavClick}
-          >
-            Startseite
-          </Link>
-
-          <Link
-            href="/#about"
-            className={css.header_link}
-            onClick={handleNavClick}
-          >
-            Über uns
-          </Link>
-
-          <Link
-            href="/#programs"
-            className={css.header_link}
-            onClick={handleNavClick}
-          >
-            Programme
-          </Link>
-
-          <Link
-            href="/#classes"
-            className={css.header_link}
-            onClick={handleNavClick}
-          >
-            Trainingsplan
-          </Link>
-
-          <Link
-            href="/#contacts"
-            className={css.header_link}
-            onClick={handleNavClick}
-          >
-            Kontakt
-          </Link>
+          {navigation.map(({ label, id }) => (
+            <Link
+              key={id}
+              href={`/#${id}`}
+              className={css.header_link}
+              onClick={(event) => handleNavClick(event, id)}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         {!isMenuOpen && (
           <button
             type="button"
             className={css.burger_button}
-            aria-label="Open navigation"
+            aria-label="Navigation öffnen"
             aria-expanded={isMenuOpen}
             aria-controls="main-navigation"
             onClick={() => setIsMenuOpen(true)}
@@ -137,6 +148,6 @@ export default function Header() {
           </button>
         )}
       </div>
-    </motion.header>
+    </header>
   );
 }

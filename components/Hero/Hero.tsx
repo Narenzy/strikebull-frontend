@@ -58,7 +58,15 @@ export default function Hero() {
       id="hero"
       aria-labelledby="hero-title"
     >
-      <picture className={css.hero_background}>
+      <motion.picture
+        className={css.hero_background}
+        initial={shouldReduceMotion ? false : { opacity: 0.3 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 1.5,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+      >
         <source
           media="(min-width: 1280px)"
           srcSet={desktop.srcSet}
@@ -74,13 +82,14 @@ export default function Hero() {
           width={tablet.width}
           height={tablet.height}
         />
-
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           {...mobile}
           className={css.hero_background_image}
           aria-hidden="true"
+          alt=""
         />
-      </picture>
+      </motion.picture>
 
       <div className={css.hero_overlay} aria-hidden="true" />
 
@@ -90,21 +99,27 @@ export default function Hero() {
             Strikebull MMA Club Chur
           </h1>
 
-          <div className={css.hero_action}>
-            <motion.a
+          <motion.div
+            className={css.hero_action}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 1.6,
+              delay: shouldReduceMotion ? 0 : 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <a
               href="#contacts"
               className={css.hero_btn_book}
               onClick={handleFreeTrialClick}
-              initial={false}
-              animate={shouldReduceMotion ? { y: 0 } : { y: [12, 0] }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.4,
-                ease: "easeOut",
-              }}
             >
               GRATIS PROBETRAINING
-            </motion.a>
-          </div>
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>
