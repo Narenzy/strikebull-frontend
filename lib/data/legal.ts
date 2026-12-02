@@ -1,8 +1,12 @@
+interface BoardMember {
+  name: string;
+  role: string;
+}
+
 interface LegalInfo {
   clubName: string;
   legalName: string;
   legalForm: string;
-  representative: string;
 
   address: {
     street: string;
@@ -14,27 +18,60 @@ interface LegalInfo {
 
   email: string;
   phone: string;
+  website: string;
+
+  board: BoardMember[];
+  representatives: string[];
+
+  privacy: {
+    contactPerson: string;
+    email: string;
+    phone: string;
+  };
 
   uid: string;
   commercialRegister: string;
 }
 
 export const legalInfo: LegalInfo = {
-  clubName: "Strikebull MMA Club",
-  legalName: "[Offizieller Name]",
-  legalForm: "",
-  representative: "[Vorname und Nachname]",
+  clubName: "Strikebull MMA",
+  legalName: "Strikebull MMA",
+  legalForm: "Verein",
 
   address: {
-    street: "[Strasse und Hausnummer]",
-    postalCode: "[PLZ]",
+    street: "Kirchgasse 50",
+    postalCode: "7000",
     city: "Chur",
     canton: "Graubünden",
     country: "Schweiz",
   },
 
-  email: "",
-  phone: "",
+  email: "info@strikebull.ch",
+  phone: "+41 79 903 25 32",
+  website: "https://strikebull.ch",
+
+  board: [
+    {
+      name: "Andreas Imhof",
+      role: "Vereinspräsident",
+    },
+    {
+      name: "Dmytro Chernenko",
+      role: "Vizepräsident und Cheftrainer",
+    },
+    {
+      name: "Susanna Chernenko",
+      role: "Kassierin",
+    },
+  ],
+
+  representatives: ["Andreas Imhof", "Dmytro Chernenko"],
+
+  privacy: {
+    contactPerson: "Dmytro Chernenko",
+    email: "info@strikebull.ch",
+    phone: "+41 79 903 25 32",
+  },
 
   uid: "",
   commercialRegister: "",
