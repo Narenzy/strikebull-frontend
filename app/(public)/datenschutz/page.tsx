@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { legalInfo } from "@/lib/data/legal";
-
 import css from "@/components/Legal/Legal.module.css";
 
 export const metadata: Metadata = {
@@ -22,7 +21,6 @@ export default function DatenschutzPage() {
       <div className={`container ${css.legal_container}`}>
         <header className={css.legal_heading}>
           <p className={css.legal_label}>RECHTLICHE INFORMATIONEN</p>
-
           <h1 className={css.legal_title} id="datenschutz-title">
             Datenschutzerklärung
           </h1>
@@ -30,37 +28,28 @@ export default function DatenschutzPage() {
 
         <div className={css.legal_content}>
           {/* Allgemeine Informationen */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>1. Allgemeine Informationen</h2>
-
             <p className={css.legal_text}>
-              Der Schutz deiner Privatsphäre und deiner Personendaten ist
-              Strikebull MMA wichtig. Mit dieser Datenschutzerklärung
-              informieren wir dich darüber, welche Personendaten wir erheben, zu
-              welchen Zwecken wir diese bearbeiten und welche Rechte dir
-              zustehen.
+              Mit dieser Datenschutzerklärung informieren wir dich darüber,
+              welche Personendaten wir im Zusammenhang mit unserer Website
+              bearbeiten, zu welchen Zwecken dies geschieht, wem Daten bekannt
+              gegeben werden und welche Rechte dir zustehen.
             </p>
-
             <p className={css.legal_text}>
-              Die Bearbeitung von Personendaten erfolgt nach den geltenden
-              Bestimmungen des schweizerischen Bundesgesetzes über den
-              Datenschutz (DSG) und der Verordnung über den Datenschutz (DSV).
-            </p>
-
-            <p className={css.legal_text}>
-              Diese Datenschutzerklärung gilt für unsere Website {website} und
-              die damit verbundenen Kontaktmöglichkeiten.
+              Massgebend sind das schweizerische Bundesgesetz über den
+              Datenschutz (DSG), die Verordnung über den Datenschutz (DSV) sowie
+              gegebenenfalls weitere anwendbare Datenschutzvorschriften. Diese
+              Erklärung betrifft unsere Website {website} und die damit
+              verbundenen Kontaktmöglichkeiten.
             </p>
           </section>
 
           {/* Verantwortlicher */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
               2. Verantwortlicher für die Datenbearbeitung
             </h2>
-
             <address className={css.legal_address}>
               {legalName}
               <br />
@@ -72,7 +61,6 @@ export default function DatenschutzPage() {
               <br />
               {address.country}
             </address>
-
             <p className={css.legal_text}>
               E-Mail:{" "}
               <a className={css.legal_link} href={`mailto:${privacy.email}`}>
@@ -82,26 +70,22 @@ export default function DatenschutzPage() {
           </section>
 
           {/* Datenschutzkontakt */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
               3. Kontaktperson für Datenschutzanfragen
             </h2>
-
             <p className={css.legal_text}>
-              Bei Fragen zum Datenschutz oder zur Ausübung deiner
-              Datenschutzrechte kannst du dich an folgende Kontaktperson wenden:
+              Bei Fragen zur Bearbeitung deiner Personendaten oder zur Ausübung
+              deiner Datenschutzrechte kannst du dich an folgende Kontaktperson
+              wenden:
             </p>
-
             <p className={css.legal_text}>{privacy.contactPerson}</p>
-
             <p className={css.legal_text}>
               E-Mail:{" "}
               <a className={css.legal_link} href={`mailto:${privacy.email}`}>
                 {privacy.email}
               </a>
             </p>
-
             <p className={css.legal_text}>
               Telefon:{" "}
               <a
@@ -114,97 +98,147 @@ export default function DatenschutzPage() {
           </section>
 
           {/* Personendaten */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
               4. Bearbeitung von Personendaten
             </h2>
-
             <p className={css.legal_text}>
-              Wir bearbeiten Personendaten, die du uns zur Verfügung stellst
-              oder die bei der Nutzung unserer Website technisch anfallen.
+              Wir bearbeiten Angaben, die du uns freiwillig zur Verfügung
+              stellst, sowie technische Daten, die bei der Nutzung der Website
+              anfallen. Dazu gehören insbesondere:
             </p>
-
             <ul className={css.legal_list}>
-              <li>Vorname und Nachname</li>
-              <li>E-Mail-Adresse</li>
-              <li>Inhalt deiner Nachricht</li>
-              <li>Art deiner Anfrage</li>
-              <li>Ausgewähltes Abonnement</li>
-              <li>Technische Zugriffs- und Verbindungsdaten</li>
+              <li>Vorname, Nachname und E-Mail-Adresse</li>
+              <li>Inhalt von Nachrichten und Angaben zur Anfrage</li>
+              <li>
+                Art der Anfrage und gegebenenfalls ausgewähltes Abonnement
+              </li>
+              <li>Technische Zugriffs-, Geräte- und Verbindungsdaten</li>
+              <li>Technische Angaben zum Versand von E-Mails</li>
             </ul>
-
             <p className={css.legal_text}>
-              Die Bearbeitung dient der Bereitstellung unserer Website, der
-              Kommunikation mit Interessenten sowie der Organisation unserer
-              Vereins- und Trainingsangebote.
+              Die Bearbeitung dient dem Betrieb und der Sicherheit der Website,
+              der Beantwortung von Anfragen sowie der Organisation von
+              Probetrainings und der Vorbereitung von Mitgliedschaften.
             </p>
           </section>
 
-          {/* Hosting */}
-
+          {/* Frontend-Hosting */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              5. Hosting und Server-Logfiles
-            </h2>
-
+            <h2 className={css.legal_subtitle}>5. Hosting – Vercel</h2>
             <p className={css.legal_text}>
-              Unsere Website wird über die Hosting-Plattform der Vercel Inc.,
-              USA, bereitgestellt.
+              Das Frontend unserer Website wird über Vercel Inc. (USA)
+              bereitgestellt. Vercel betreibt eine international verteilte
+              Infrastruktur zur Auslieferung von Websites.
             </p>
-
             <p className={css.legal_text}>
-              Beim Besuch unserer Website können technisch erforderliche
-              Zugriffsdaten bearbeitet werden. Dazu gehören insbesondere:
+              Bei einem Zugriff können insbesondere die IP-Adresse, der
+              Zeitpunkt des Zugriffs, die angeforderte Ressource, Browser- und
+              Geräteinformationen, HTTP-Statuscodes sowie die Referrer-URL,
+              sofern übermittelt, technisch bearbeitet werden.
             </p>
-
-            <ul className={css.legal_list}>
-              <li>IP-Adresse</li>
-              <li>Datum und Uhrzeit des Zugriffs</li>
-              <li>Aufgerufene Seiten und Ressourcen</li>
-              <li>Browser- und Geräteinformationen</li>
-              <li>HTTP-Statuscodes</li>
-              <li>Referrer-URL, sofern übermittelt</li>
-            </ul>
-
             <p className={css.legal_text}>
-              Diese Daten dienen der technischen Bereitstellung, Stabilität und
-              Sicherheit unserer Website sowie der Erkennung und Behebung
-              technischer Fehler.
+              Diese Daten dienen der Auslieferung der Website, der technischen
+              Fehlerbehebung und der Abwehr missbräuchlicher Zugriffe. Die
+              Bearbeitung kann auch in den USA stattfinden.
             </p>
-
             <p className={css.legal_text}>
-              Weitere Informationen findest du in der{" "}
+              Weitere Informationen:{" "}
               <a
                 className={css.legal_link}
                 href="https://vercel.com/legal/privacy-notice"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Datenschutzerklärung von Vercel
+                Datenschutzhinweise von Vercel
+              </a>
+              .
+            </p>
+            {/* TODO vor Veröffentlichung: Hobby-Tarif, Auftragsbearbeitung,
+                tatsächliche Bearbeitungsländer und Log-Aufbewahrung prüfen. */}
+          </section>
+
+          {/* Backend */}
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>6. Backend – Render</h2>
+            <p className={css.legal_text}>
+              Für den Betrieb unserer serverseitigen Anwendung (Backend) nutzen
+              wir Render. Die Anwendung wird in Frankfurt am Main, Deutschland,
+              betrieben und verarbeitet die über das Kontaktformular
+              übermittelten Angaben.
+            </p>
+            <p className={css.legal_text}>
+              Das Backend dient der Entgegennahme und Verarbeitung von Anfragen,
+              der Speicherung in unserer Datenbank und der Auslösung der
+              zugehörigen E-Mail-Benachrichtigungen. Dabei können auch
+              technische Verbindungs- und Fehlerdaten anfallen.
+            </p>
+            <p className={css.legal_text}>
+              Render ist ein Anbieter aus den USA. Unabhängig vom gewählten
+              Serverstandort können im Zusammenhang mit Betrieb und Support
+              weitere internationale Datenbearbeitungen stattfinden.
+            </p>
+            <p className={css.legal_text}>
+              Weitere Informationen:{" "}
+              <a
+                className={css.legal_link}
+                href="https://render.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Datenschutzhinweise von Render
+              </a>
+              .
+            </p>
+          </section>
+
+          {/* Datenbank */}
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>7. Datenbank - MongoDB Atlas</h2>
+            <p className={css.legal_text}>
+              Kontaktanfragen werden in einer Datenbank des Dienstes MongoDB
+              Atlas gespeichert. Der gewählte Standort der Datenbank befindet
+              sich in Frankfurt am Main, Deutschland.
+            </p>
+            <p className={css.legal_text}>
+              Gespeichert werden die übermittelten Kontaktdaten, der Inhalt der
+              Nachricht, die Art der Anfrage und gegebenenfalls das ausgewählte
+              Abonnement. Die Speicherung dient der Bearbeitung und
+              Nachverfolgung der Anfrage.
+            </p>
+            <p className={css.legal_text}>
+              MongoDB ist ein Anbieter aus den USA. Eine zusätzliche Bearbeitung
+              ausserhalb Deutschlands, etwa im Rahmen von Support und
+              Administration, ist nicht ausgeschlossen.
+            </p>
+            <p className={css.legal_text}>
+              Weitere Informationen:{" "}
+              <a
+                className={css.legal_link}
+                href="https://www.mongodb.com/legal/data-processing-agreement"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                MongoDB - Data Processing Agreement
               </a>
               .
             </p>
           </section>
 
           {/* Kontaktformular */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              6. Kontaktformular und Kontaktaufnahme
+              8. Kontaktformular und Kontaktaufnahme
             </h2>
-
             <p className={css.legal_text}>
               Wenn du uns über das Kontaktformular, per E-Mail oder telefonisch
-              kontaktierst, bearbeiten wir die von dir übermittelten
-              Personendaten.
+              kontaktierst, bearbeiten wir deine Angaben zur Beantwortung und
+              weiteren Bearbeitung deiner Anfrage.
             </p>
-
             <p className={css.legal_text}>
-              Über unser Kontaktformular werden folgende Daten an unseren Server
+              Über das Kontaktformular werden folgende Angaben an unser Backend
               übermittelt:
             </p>
-
             <ul className={css.legal_list}>
               <li>Vorname</li>
               <li>Nachname</li>
@@ -213,151 +247,171 @@ export default function DatenschutzPage() {
               <li>Art der Anfrage</li>
               <li>Ausgewähltes Abonnement, falls zutreffend</li>
             </ul>
-
             <p className={css.legal_text}>
-              Die Wiederholung der E-Mail-Adresse dient ausschliesslich der
-              Überprüfung der Eingabe und wird nicht separat an unseren Server
+              Die Wiederholung der E-Mail-Adresse dient der Eingabeprüfung im
+              Browser und wird nicht als separates Feld an unser Backend
               übermittelt.
             </p>
-
             <p className={css.legal_text}>
-              Diese Daten werden zur Bearbeitung deiner Anfrage, zur
-              Beantwortung von Rückfragen und zur weiteren Kommunikation
-              verwendet. Dies umfasst gegebenenfalls auch die Organisation eines
-              Probetrainings oder die Vorbereitung einer Vereinsmitgliedschaft.
+              Die Anfrage wird in unserer Datenbank gespeichert. Zudem werden
+              eine Bestätigung an deine E-Mail-Adresse und eine Benachrichtigung
+              an die zuständigen Personen des Vereins versendet.
             </p>
-
             <p className={css.legal_text}>
-              Zur technischen Übermittlung und Bearbeitung deiner Anfrage können
-              Hosting-, IT- und E-Mail-Dienstleister eingesetzt werden.
+              Ohne die erforderlichen Kontaktangaben können wir eine Anfrage
+              unter Umständen nicht beantworten. Bitte übermittle über das
+              Kontaktformular keine Gesundheitsdaten oder sonstigen besonders
+              schützenswerten Personendaten, sofern dies nicht erforderlich und
+              zuvor mit uns abgestimmt ist.
             </p>
-
-            <p className={css.legal_text}>
-              Bitte übermittle über das Kontaktformular keine vertraulichen
-              Gesundheitsdaten oder andere besonders schützenswerte
-              Personendaten, sofern dies nicht ausdrücklich erforderlich und mit
-              uns abgestimmt ist.
-            </p>
-
-            {/* TODO:
-                Backend, Datenbank und E-Mail-Dienstleister
-                nach technischer Prüfung konkretisieren.
-            */}
           </section>
 
-          {/* Trainingsangebote */}
+          {/* E-Mail-Versand */}
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>9. E-Mail-Versand - Brevo</h2>
+            <p className={css.legal_text}>
+              Für den automatisierten Versand von E-Mails verwenden wir Brevo.
+              Der Dienst übermittelt Bestätigungen an Personen, die das
+              Kontaktformular absenden, sowie Benachrichtigungen an den Verein.
+            </p>
+            <p className={css.legal_text}>
+              Dabei werden insbesondere Empfängeradressen, die für die jeweilige
+              Nachricht erforderlichen Angaben und der Nachrichteninhalt
+              verarbeitet. Zur technischen Abwicklung können auch Versandstatus,
+              Zustellzeitpunkte und Fehlermeldungen gespeichert werden.
+            </p>
+            <p className={css.legal_text}>
+              Nach Angaben von Brevo befinden sich die primären
+              Hosting-Standorte in Frankreich und Deutschland. Weitere
+              Bearbeitungen durch verbundene Unternehmen und Dienstleister sind
+              möglich.
+            </p>
+            <p className={css.legal_text}>
+              Weitere Informationen:{" "}
+              <a
+                className={css.legal_link}
+                href="https://help.brevo.com/hc/en-us/articles/360001005510-Data-storage-location"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Brevo – Datenspeicherung
+              </a>
+              .
+            </p>
+            {/* TODO vor Veröffentlichung: Open-/Click-Tracking, Versandprotokolle,
+                Nachrichteninhalte, Aufbewahrung und Unterauftragsbearbeiter prüfen. */}
+          </section>
 
+          {/* E-Mail-Hosting */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              7. Trainingsangebote und Mitgliedschaft
+              10. E-Mail-Hosting – Infomaniak
             </h2>
-
             <p className={css.legal_text}>
-              Auf unserer Website informieren wir über unsere Trainingsangebote,
-              Mitgliedschaften, Abonnemente und die entsprechenden Preise.
+              Für unsere Vereins-E-Mail-Adresse nutzen wir den Schweizer
+              E-Mail-Dienstleister Infomaniak. Über diesen Dienst empfangen,
+              speichern und bearbeiten wir E-Mails im Zusammenhang mit der
+              Kommunikation des Vereins.
             </p>
-
             <p className={css.legal_text}>
-              Wenn du ein Abonnement auswählst und uns eine Anfrage sendest,
-              bearbeiten wir die Angaben zum ausgewählten Angebot zusammen mit
-              deinen Kontaktdaten.
+              Dabei werden unter anderem E-Mail-Adressen, Nachrichteninhalte,
+              gegebenenfalls Anhänge sowie technische Versand- und Empfangsdaten
+              bearbeitet. Die Bearbeitung dient der Kommunikation und der
+              Organisation unserer Vereinsangebote.
             </p>
-
             <p className={css.legal_text}>
-              Diese Daten dienen der Beratung, der Bearbeitung deiner Anfrage
-              und der Vorbereitung einer möglichen Vereinsmitgliedschaft.
+              Weitere Informationen:{" "}
+              <a
+                className={css.legal_link}
+                href="https://www.infomaniak.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Infomaniak
+              </a>
+              .
             </p>
+          </section>
 
+          {/* Mitgliedschaft */}
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>
+              11. Trainingsangebote und Mitgliedschaft
+            </h2>
             <p className={css.legal_text}>
-              Weitere Datenbearbeitungen im Rahmen einer tatsächlichen
-              Vereinsmitgliedschaft werden in den entsprechenden Informationen
-              und Unterlagen des Vereins erläutert.
+              Unsere Website informiert über Trainingsangebote, Probetrainings,
+              Mitgliedschaften und Abonnemente. Wenn du ein Angebot auswählst
+              und eine Anfrage absendest, bearbeiten wir diese Auswahl zusammen
+              mit deinen Kontaktangaben zur Beratung und Organisation des
+              gewünschten Angebots.
+            </p>
+            <p className={css.legal_text}>
+              Die Datenbearbeitung im Rahmen einer tatsächlichen Mitgliedschaft
+              kann über die hier beschriebene Bearbeitung von Website-Anfragen
+              hinausgehen. Über solche zusätzlichen Bearbeitungen informieren
+              wir bei Bedarf gesondert.
             </p>
           </section>
 
           {/* Cookies */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              8. Cookies und ähnliche Technologien
+              12. Cookies und ähnliche Technologien
             </h2>
-
             <p className={css.legal_text}>
-              Cookies sind kleine Textdateien, die auf deinem Endgerät
-              gespeichert werden können. Vergleichbare Technologien können
-              ebenfalls zur Speicherung technischer Informationen eingesetzt
-              werden.
+              Cookies und vergleichbare Technologien können Informationen auf
+              deinem Endgerät speichern oder auslesen. Technisch erforderliche
+              Technologien können der Bereitstellung, Sicherheit und Funktion
+              der Website dienen.
             </p>
-
             <p className={css.legal_text}>
-              Soweit technisch erforderliche Cookies oder vergleichbare
-              Technologien eingesetzt werden, dienen diese der Bereitstellung,
-              Sicherheit und Funktionsfähigkeit unserer Website.
+              Die Auswahl eines Abonnements und die Art der Kontaktanfrage
+              werden im dafür vorgesehenen Anwendungszustand vorübergehend im
+              Arbeitsspeicher des Browsers gehalten. Dieser Zustand wird nicht
+              durch unsere entsprechende Speicherfunktion dauerhaft in Local
+              Storage oder Session Storage abgelegt.
             </p>
-
             <p className={css.legal_text}>
-              Du kannst die Speicherung von Cookies über die Einstellungen
-              deines Browsers einschränken oder bereits gespeicherte Cookies
+              Nach dem Aktivieren der eingebundenen Google-Maps-Karte können
+              Cookies oder vergleichbare Technologien von Google eingesetzt
+              werden. Du kannst die Aktivierung der Karte unterlassen und
+              gespeicherte Cookies über die Browsereinstellungen verwalten oder
               löschen.
             </p>
-
-            <p className={css.legal_text}>
-              Beim Aktivieren externer Dienste wie Google Maps können durch den
-              jeweiligen Anbieter zusätzliche Cookies oder vergleichbare
-              Technologien eingesetzt werden.
-            </p>
-
-            {/* TODO:
-                Cookies, Local Storage und mögliche
-                Analyse- oder Trackingdienste prüfen.
-            */}
+            {/* TODO vor Veröffentlichung: Produktionswebsite auf Cookies,
+                Browser-Speicher, Analytics, Tracking und externe Anfragen prüfen. */}
           </section>
 
           {/* Google Maps */}
-
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>9. Google Maps</h2>
-
+            <h2 className={css.legal_subtitle}>13. Google Maps</h2>
             <p className={css.legal_text}>
-              Unsere Website bietet eine interaktive Karte von Google Maps an,
-              um unseren Trainingsstandort darzustellen und die Anreise zu
-              erleichtern.
+              Zur Darstellung unseres Trainingsstandorts bieten wir eine
+              eingebundene Karte von Google Maps an. Für Nutzerinnen und Nutzer
+              in der Schweiz ist grundsätzlich Google Ireland Limited (Irland)
+              der zuständige Anbieter.
             </p>
-
             <p className={css.legal_text}>
-              Der Dienst wird von Google Ireland Limited, Gordon House, Barrow
-              Street, Dublin 4, Irland, angeboten.
+              Die Karte wird erst geladen, wenn du die dafür vorgesehene
+              Schaltfläche betätigst. Vor dieser Aktivierung wird die
+              eingebundene Karte nicht von Google geladen.
             </p>
-
             <p className={css.legal_text}>
-              Die eingebundene Karte wird erst geladen, nachdem du sie durch
-              Anklicken der entsprechenden Schaltfläche aktiviert hast. Vor der
-              Aktivierung wird durch die Karte keine Verbindung zu Google
-              hergestellt.
+              Beim Laden werden technische Verbindungsdaten, insbesondere deine
+              IP-Adresse, an Google übermittelt. Google kann weitere Geräte- und
+              Nutzungsdaten bearbeiten und Cookies oder vergleichbare
+              Technologien einsetzen. Eine Bearbeitung in Irland, den USA und
+              weiteren Ländern ist möglich.
             </p>
-
             <p className={css.legal_text}>
-              Beim Laden der Karte können insbesondere deine IP-Adresse,
-              Browserinformationen und weitere technische Nutzungsdaten an
-              Google übermittelt werden. Google kann dabei Cookies und
-              vergleichbare Technologien einsetzen.
+              Du kannst auf die Aktivierung verzichten oder die Karte jederzeit
+              deaktivieren. Die Deaktivierung entfernt die eingebundene Karte,
+              löscht aber keine bereits bei Google bearbeiteten Daten oder
+              gespeicherten Cookies. Unsere Kontaktdaten und die Adresse bleiben
+              unabhängig von der Aktivierung verfügbar.
             </p>
-
             <p className={css.legal_text}>
-              Eine Bearbeitung von Personendaten in Irland, den USA und weiteren
-              Ländern, in denen Google seine Infrastruktur betreibt, ist
-              möglich.
-            </p>
-
-            <p className={css.legal_text}>
-              Du kannst die Karte deaktivieren oder auf ihre Aktivierung
-              verzichten. Unsere Kontaktinformationen und die Adresse des
-              Trainingsstandorts bleiben auch ohne Aktivierung der Karte
-              verfügbar.
-            </p>
-
-            <p className={css.legal_text}>
-              Weitere Informationen findest du in der{" "}
+              Weitere Informationen:{" "}
               <a
                 className={css.legal_link}
                 href="https://policies.google.com/privacy?hl=de"
@@ -370,32 +424,24 @@ export default function DatenschutzPage() {
             </p>
           </section>
 
-          {/* Social Media */}
-
+          {/* Externe Links */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              10. Social Media und externe Links
+              14. Social Media und externe Links
             </h2>
-
             <p className={css.legal_text}>
-              Unsere Website enthält externe Links, insbesondere zu unserem
-              Instagram-Profil.
+              Unsere Website enthält externe Links, unter anderem zu Instagram
+              und Google Maps. Diese Links sind keine eingebundenen
+              Social-Media-Plugins. Beim Öffnen eines externen Links wechselst
+              du zur Website des jeweiligen Anbieters.
             </p>
-
             <p className={css.legal_text}>
-              Die Verlinkung zu Instagram erfolgt über einen gewöhnlichen
-              externen Link. Durch diesen Link allein werden beim Besuch unserer
-              Website keine Instagram-Plugins geladen.
+              Dort können Personendaten nach den Datenschutzbestimmungen des
+              jeweiligen Anbieters bearbeitet werden. Die eingebundene Karte
+              wird gesondert in Abschnitt 13 beschrieben.
             </p>
-
             <p className={css.legal_text}>
-              Wenn du einen externen Link öffnest, verlässt du unsere Website.
-              Für die anschliessende Bearbeitung deiner Personendaten gelten die
-              Datenschutzbestimmungen des jeweiligen Anbieters.
-            </p>
-
-            <p className={css.legal_text}>
-              Weitere Informationen findest du in der{" "}
+              Weitere Informationen:{" "}
               <a
                 className={css.legal_link}
                 href="https://privacycenter.instagram.com/policy/"
@@ -409,87 +455,73 @@ export default function DatenschutzPage() {
           </section>
 
           {/* Schriftarten */}
-
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>11. Schriftarten</h2>
-
+            <h2 className={css.legal_subtitle}>15. Schriftarten</h2>
             <p className={css.legal_text}>
-              Die auf unserer Website verwendeten Schriftarten Inter und Roboto
-              werden lokal über unsere Website bereitgestellt.
-            </p>
-
-            <p className={css.legal_text}>
-              Beim Laden dieser Schriftarten wird keine separate Verbindung zu
-              den Servern von Google Fonts hergestellt.
+              Die Schriftarten Inter und Roboto werden über unsere Website
+              bereitgestellt. Beim Laden dieser Schriftarten durch deinen
+              Browser wird keine separate Verbindung zu Google Fonts benötigt.
             </p>
           </section>
 
-          {/* Bekanntgabe von Personendaten */}
-
+          {/* Empfänger */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              12. Bekanntgabe von Personendaten
+              16. Bekanntgabe von Personendaten
             </h2>
-
             <p className={css.legal_text}>
-              Innerhalb des Vereins erhalten diejenigen Personen Zugang zu
-              Personendaten, die diese zur Erfüllung ihrer Aufgaben benötigen.
+              Innerhalb des Vereins erhalten diejenigen Personen Zugang zu den
+              Daten, die diese für die Bearbeitung der Anfrage und ihre
+              jeweiligen Aufgaben benötigen.
             </p>
-
             <p className={css.legal_text}>
-              Personendaten können insbesondere an folgende Kategorien von
-              Empfängern bekannt gegeben werden:
+              Zur Erfüllung der beschriebenen Zwecke werden Personendaten je
+              nach Bearbeitung insbesondere folgenden Empfängern bekannt
+              gegeben:
             </p>
-
             <ul className={css.legal_list}>
-              <li>Hosting- und IT-Dienstleister</li>
-              <li>E-Mail- und Kommunikationsdienstleister</li>
+              <li>Vercel – Bereitstellung des Frontends</li>
+              <li>Render – Betrieb des Backends</li>
+              <li>MongoDB Atlas – Speicherung von Kontaktanfragen</li>
+              <li>Brevo – Versand von Bestätigungen und Benachrichtigungen</li>
+              <li>Infomaniak – E-Mail-Kommunikation</li>
+              <li>Google – bei Aktivierung der eingebundenen Karte</li>
               <li>
-                Anbieter eingebundener externer Dienste, sofern diese aktiviert
-                werden
-              </li>
-              <li>
-                Zuständige Behörden, sofern eine gesetzliche Verpflichtung
-                besteht
+                Behörden und andere berechtigte Empfänger, soweit erforderlich
+                und rechtlich zulässig
               </li>
             </ul>
-
-            <p className={css.legal_text}>
-              Die Bekanntgabe erfolgt im Rahmen der geltenden
-              datenschutzrechtlichen Voraussetzungen.
-            </p>
           </section>
 
           {/* Ausland */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              13. Datenbekanntgabe ins Ausland
+              17. Datenbekanntgabe ins Ausland
             </h2>
-
             <p className={css.legal_text}>
-              Aufgrund der Nutzung internationaler technischer Dienstleister
-              können Personendaten ausserhalb der Schweiz bearbeitet werden.
+              Unser Backend und unsere Atlas-Datenbank befinden sich in
+              Deutschland. Brevo nennt Frankreich und Deutschland als primäre
+              Hosting-Standorte. Unsere übrigen technischen Dienstleister können
+              Daten auch in Irland, den USA und weiteren Ländern bearbeiten,
+              insbesondere bei internationalem Betrieb und Support.
             </p>
-
             <p className={css.legal_text}>
-              Dies betrifft insbesondere die Bereitstellung unserer Website
-              durch Vercel sowie die Nutzung von Google Maps nach dessen
-              Aktivierung.
+              Deutschland, Frankreich und Irland verfügen nach schweizerischem
+              Datenschutzrecht über ein anerkannt angemessenes
+              Datenschutzniveau. Für Übermittlungen in die USA kann bei
+              entsprechend zertifizierten Empfängern und erfassten Bearbeitungen
+              das Swiss-U.S. Data Privacy Framework zur Anwendung kommen.
             </p>
-
             <p className={css.legal_text}>
-              Vercel und Google informieren über ihre Teilnahme am Swiss-U.S.
-              Data Privacy Framework. Dieses dient dem Schutz von Personendaten
-              bei Übermittlungen an entsprechend zertifizierte Organisationen in
-              den USA.
+              Vercel, Render, MongoDB und Google informieren über ihre Teilnahme
+              an diesem Datenschutzrahmen. Soweit kein anerkannt angemessener
+              Schutz besteht, sind die Voraussetzungen von Art. 16 oder 17 DSG
+              zu beachten, beispielsweise geeignete vertragliche Garantien.
             </p>
-
             <p className={css.legal_text}>
-              Weitere Informationen zu den Datenschutzgarantien der Anbieter
-              findest du unter:
+              Informationen zu den Datenschutzrahmen und Vertragsbedingungen der
+              Anbieter findest du hier:
             </p>
-
             <ul className={css.legal_list}>
               <li>
                 <a
@@ -498,10 +530,29 @@ export default function DatenschutzPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Vercel – Data Processing Addendum
+                  Vercel - Data Processing Addendum
                 </a>
               </li>
-
+              <li>
+                <a
+                  className={css.legal_link}
+                  href="https://render.com/dpa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Render - Data Processing Addendum
+                </a>
+              </li>
+              <li>
+                <a
+                  className={css.legal_link}
+                  href="https://www.mongodb.com/legal/data-processing-agreement"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  MongoDB - Data Processing Agreement
+                </a>
+              </li>
               <li>
                 <a
                   className={css.legal_link}
@@ -509,125 +560,110 @@ export default function DatenschutzPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Google – Datenschutzrahmen für internationale
-                  Datenübermittlungen
+                  Google - Datenschutzrahmen
                 </a>
               </li>
             </ul>
-
-            {/* TODO:
-                Tatsächliche Bearbeitungsländer aller
-                Dienstleister und anwendbare Garantien
-                nach Prüfung des Backends ergänzen.
-            */}
+            {/* TODO vor Veröffentlichung: tatsächliche Empfänger, alle weiteren
+                Bearbeitungsländer, Zertifizierungsumfang und wirksame vertragliche
+                Garantien je Anbieter und Tarif dokumentieren. */}
           </section>
 
-          {/* Aufbewahrungsdauer */}
-
+          {/* Aufbewahrung */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>14. Aufbewahrungsdauer</h2>
-
+            <h2 className={css.legal_subtitle}>
+              18. Aufbewahrungsdauer und Löschung
+            </h2>
             <p className={css.legal_text}>
-              Wir bewahren Personendaten grundsätzlich nur so lange auf, wie
+              Personendaten werden grundsätzlich nur so lange aufbewahrt, wie
               dies für den jeweiligen Bearbeitungszweck erforderlich ist oder
-              gesetzliche Aufbewahrungspflichten bestehen.
+              ein rechtlich zulässiger Grund für eine längere Aufbewahrung
+              besteht.
             </p>
-
             <p className={css.legal_text}>
-              Die Aufbewahrung von Daten aus Kontaktanfragen richtet sich nach
-              dem Zweck der Anfrage und allfälligen anschliessenden
-              Rechtsverhältnissen.
+              Für gewöhnliche Kontaktanfragen ist eine maximale
+              Aufbewahrungsdauer von zwölf Monaten nach Abschluss der
+              Bearbeitung vorgesehen. Sind die Daten bereits früher nicht mehr
+              erforderlich, sind sie entsprechend früher zu löschen.
             </p>
-
             <p className={css.legal_text}>
-              Nach Wegfall des Bearbeitungszwecks werden die betreffenden
-              Personendaten gelöscht oder anonymisiert, soweit keine
-              gesetzlichen Pflichten oder überwiegenden berechtigten Interessen
-              entgegenstehen.
+              Eine längere Aufbewahrung kommt insbesondere bei gesetzlichen
+              Aufbewahrungspflichten, fortbestehenden Vertragsverhältnissen oder
+              zur Geltendmachung und Abwehr von Rechtsansprüchen in Betracht.
+              Für technische Protokolle und Sicherungskopien gelten die jeweils
+              erforderlichen, gesonderten Aufbewahrungsfristen.
             </p>
+            {/* TODO vor Veröffentlichung: die vereinbarte 12-Monats-Regel in
+                MongoDB, bestehenden Datensätzen, E-Mail-Postfächern, Brevo und
+                Backup-Prozessen wirksam umsetzen. Keine automatische Löschung
+                zusichern, solange diese nicht tatsächlich eingerichtet ist. */}
           </section>
 
-          {/* Datensicherheit */}
-
+          {/* Sicherheit */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>15. Datensicherheit</h2>
-
+            <h2 className={css.legal_subtitle}>19. Datensicherheit</h2>
             <p className={css.legal_text}>
-              Wir treffen angemessene technische und organisatorische
-              Massnahmen, um Personendaten vor unberechtigtem Zugriff, Verlust,
-              Missbrauch und unbeabsichtigter Veränderung zu schützen.
+              Zum Schutz von Personendaten vor unberechtigtem Zugriff, Verlust,
+              Missbrauch und unbeabsichtigter Veränderung sind angemessene
+              technische und organisatorische Massnahmen erforderlich. Diese
+              richten sich nach Art, Umfang und Risiken der Datenbearbeitung.
             </p>
-
             <p className={css.legal_text}>
-              Trotz angemessener Sicherheitsmassnahmen kann bei der Übertragung
-              von Daten über das Internet kein vollständiger Schutz vor
-              sämtlichen Risiken gewährleistet werden.
+              Bei der Übermittlung von Informationen über das Internet lässt
+              sich ein vollständiger Schutz vor sämtlichen Sicherheitsrisiken
+              nicht gewährleisten.
             </p>
+            {/* TODO vor Veröffentlichung: HTTPS, Backend-Validierung, Zugriffsschutz,
+                Berechtigungen, Rate-Limiting und tatsächliche Schutzmassnahmen prüfen. */}
           </section>
 
           {/* Rechte */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              16. Rechte der betroffenen Personen
+              20. Rechte der betroffenen Personen
             </h2>
-
             <p className={css.legal_text}>
-              Im Rahmen des anwendbaren Datenschutzrechts stehen dir
+              Nach Massgabe des anwendbaren Datenschutzrechts stehen dir
               insbesondere folgende Rechte zu:
             </p>
-
             <ul className={css.legal_list}>
+              <li>Auskunft über die Bearbeitung deiner Personendaten</li>
+              <li>Berichtigung unrichtiger Personendaten</li>
               <li>
-                Recht auf Auskunft über die Bearbeitung deiner Personendaten
-              </li>
-
-              <li>Recht auf Berichtigung unrichtiger Personendaten</li>
-
-              <li>
-                Recht auf Löschung von Personendaten, soweit die gesetzlichen
-                Voraussetzungen erfüllt sind
-              </li>
-
-              <li>Recht auf Widerspruch gegen bestimmte Datenbearbeitungen</li>
-
-              <li>
-                Recht auf Datenherausgabe oder Datenübertragung, sofern die
+                Löschung oder Einschränkung einer Bearbeitung, soweit die
                 gesetzlichen Voraussetzungen erfüllt sind
               </li>
-
+              <li>Widerspruch gegen bestimmte Datenbearbeitungen</li>
               <li>
-                Recht auf Widerruf einer erteilten Einwilligung mit Wirkung für
-                die Zukunft
+                Datenherausgabe oder Datenübertragung unter den gesetzlichen
+                Voraussetzungen
+              </li>
+              <li>
+                Widerruf einer erteilten Einwilligung mit Wirkung für die
+                Zukunft
               </li>
             </ul>
-
             <p className={css.legal_text}>
-              Zur Ausübung deiner Rechte kannst du dich an unsere Kontaktperson
-              für Datenschutzanfragen wenden:
-            </p>
-
-            <p className={css.legal_text}>
+              Zur Ausübung deiner Rechte kannst du dich an{" "}
               <a className={css.legal_link} href={`mailto:${privacy.email}`}>
                 {privacy.email}
-              </a>
+              </a>{" "}
+              wenden. Falls erforderlich, können wir zusätzliche Angaben zur
+              Überprüfung deiner Identität verlangen.
             </p>
           </section>
 
-          {/* Datenschutzaufsichtsbehörde */}
-
+          {/* Aufsichtsbehörde */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              17. Datenschutzaufsichtsbehörde
+              21. Datenschutzaufsichtsbehörde
             </h2>
-
             <p className={css.legal_text}>
               Wenn du der Ansicht bist, dass die Bearbeitung deiner
-              Personendaten gegen geltende Datenschutzbestimmungen verstösst,
-              kannst du dich an den Eidgenössischen Datenschutz- und
+              Personendaten gegen das Datenschutzrecht verstösst, kannst du dich
+              an den Eidgenössischen Datenschutz- und
               Öffentlichkeitsbeauftragten (EDÖB) wenden.
             </p>
-
             <p className={css.legal_text}>
               Website:{" "}
               <a
@@ -638,24 +674,20 @@ export default function DatenschutzPage() {
               >
                 www.edoeb.admin.ch
               </a>
+              .
             </p>
           </section>
 
           {/* Änderungen */}
-
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              18. Änderungen der Datenschutzerklärung
+              22. Änderungen der Datenschutzerklärung
             </h2>
-
             <p className={css.legal_text}>
-              Wir behalten uns vor, diese Datenschutzerklärung bei Änderungen
-              unserer Website, unserer Dienstleistungen oder der gesetzlichen
-              Anforderungen anzupassen.
-            </p>
-
-            <p className={css.legal_text}>
-              Es gilt die jeweils auf unserer Website veröffentlichte Fassung.
+              Wir können diese Datenschutzerklärung anpassen, wenn sich unsere
+              Website, unsere Datenbearbeitungen, die eingesetzten Dienstleister
+              oder die rechtlichen Anforderungen ändern. Es gilt die jeweils auf
+              unserer Website veröffentlichte Fassung.
             </p>
           </section>
         </div>
