@@ -50,8 +50,8 @@ export default function MoreInfo() {
             </p>
 
             <p>
-              Unsere Mitglieder trainieren unterschiedliche Bereiche des MMA –
-              vom Standkampf über Clinch bis zum Bodenkampf – und entwickeln
+              Unsere Mitglieder trainieren unterschiedliche Bereiche des MMA -
+              vom Standkampf über Clinch bis zum Bodenkampf - und entwickeln
               dabei Kraft, Ausdauer, Koordination und mentale Stärke.
             </p>
           </div>
