@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { InferType } from "yup";
@@ -18,6 +20,8 @@ type ContactFormData = InferType<typeof contactSchema>;
 
 export default function Contacts() {
   const shouldReduceMotion = useReducedMotion();
+
+  const [isMapEnabled, setIsMapEnabled] = useState(false);
 
   const selectedPlanId = useContactRequestStore(
     (state) => state.selectedPlanId,
@@ -51,7 +55,7 @@ export default function Contacts() {
 
       await createContact(payload);
 
-      toast.success("Ihre Anfrage wurde erfolgreich gesendet.");
+      toast.success("Deine Anfrage wurde erfolgreich gesendet.");
 
       resetRequest();
       reset();
@@ -59,7 +63,7 @@ export default function Contacts() {
       console.error("Error creating contact:", error);
 
       toast.error(
-        "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+        "Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.",
       );
     }
   };
@@ -79,20 +83,82 @@ export default function Contacts() {
     >
       <div className={`container ${css.contacts_container}`}>
         <div className={css.contacts_layout}>
-          {/* Left side */}
+          {/* Google Maps */}
 
           <div className={css.contacts_map}>
-            <iframe
-              src="https://www.google.com/maps?q=Masanserstrasse+205,+7000+Chur&output=embed"
-              className={css.map_iframe}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Standort des Strikebull MMA Clubs in Chur"
-            />
+            {isMapEnabled ? (
+              <>
+                <iframe
+                  src="https://www.google.com/maps?q=Masanserstrasse+205,+7000+Chur&output=embed"
+                  className={css.map_iframe}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer"
+                  title="Standort des Strikebull MMA Clubs in Chur"
+                />
+
+                <button
+                  className={css.map_disable_button}
+                  type="button"
+                  onClick={() => setIsMapEnabled(false)}
+                >
+                  KARTE DEAKTIVIEREN
+                </button>
+              </>
+            ) : (
+              <div className={css.map_placeholder}>
+                <svg
+                  className={css.map_placeholder_icon}
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+
+                <p className={css.map_placeholder_title}>UNSER STANDORT</p>
+
+                <p className={css.map_placeholder_address}>
+                  Masanserstrasse 205
+                  <br />
+                  7000 Chur, Schweiz
+                </p>
+
+                <p className={css.map_placeholder_text}>
+                  Beim Laden der Karte werden Daten an Google übermittelt.
+                  Google kann dabei Cookies einsetzen.
+                </p>
+
+                <button
+                  className={css.map_enable_button}
+                  type="button"
+                  onClick={() => setIsMapEnabled(true)}
+                >
+                  GOOGLE MAPS LADEN
+                </button>
+
+                <Link
+                  className={css.map_privacy_link}
+                  href="/datenschutz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Datenschutzerklärung (öffnet in einem neuen Tab)"
+                >
+                  Datenschutzerklärung
+                </Link>
+              </div>
+            )}
           </div>
 
-          {/* Right side */}
+          {/* Contacts content */}
 
           <div className={css.contacts_content}>
             <div className={css.contacts_info}>
@@ -117,6 +183,8 @@ export default function Contacts() {
               </address>
             </div>
 
+            {/* Selected plan */}
+
             {selectedPlan && (
               <div className={css.selected_plan} role="status">
                 <p className={css.selected_plan_label}>Ausgewählter Tarif</p>
@@ -127,6 +195,8 @@ export default function Contacts() {
               </div>
             )}
 
+            {/* Contact form */}
+
             <form
               className={css.contacts_form}
               onSubmit={handleSubmit(onSubmit)}
@@ -134,6 +204,8 @@ export default function Contacts() {
               aria-busy={isSubmitting}
               noValidate
             >
+              {/* First name */}
+
               <div className={css.form_field}>
                 <label htmlFor="firstName">Vorname</label>
 
@@ -155,6 +227,8 @@ export default function Contacts() {
                   </p>
                 )}
               </div>
+
+              {/* Last name */}
 
               <div className={css.form_field}>
                 <label htmlFor="lastName">Nachname</label>
@@ -178,6 +252,8 @@ export default function Contacts() {
                 )}
               </div>
 
+              {/* Email */}
+
               <div className={css.form_field}>
                 <label htmlFor="email">E-Mail</label>
 
@@ -198,8 +274,10 @@ export default function Contacts() {
                 )}
               </div>
 
+              {/* Email confirmation */}
+
               <div className={css.form_field}>
-                <label htmlFor="confirmEmail">E-Mail Bestätigung</label>
+                <label htmlFor="confirmEmail">E-Mail-Bestätigung</label>
 
                 <input
                   className={css.form_input}
@@ -219,6 +297,8 @@ export default function Contacts() {
                   </p>
                 )}
               </div>
+
+              {/* Message */}
 
               <div className={css.form_field}>
                 <label htmlFor="message">Nachricht</label>
@@ -240,6 +320,25 @@ export default function Contacts() {
                   </p>
                 )}
               </div>
+
+              {/* Datenschutz */}
+
+              <p className={css.form_privacy}>
+                Informationen zur Bearbeitung deiner Personendaten findest du in
+                unserer{" "}
+                <Link
+                  className={css.form_privacy_link}
+                  href="/datenschutz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Datenschutzerklärung (öffnet in einem neuen Tab)"
+                >
+                  Datenschutzerklärung
+                </Link>
+                .
+              </p>
+
+              {/* Submit */}
 
               <div className={css.form_actions}>
                 <button
