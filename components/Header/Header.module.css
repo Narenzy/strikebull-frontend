@@ -30,11 +30,10 @@
 .header_logo {
   display: block;
 
-  width: auto;
+  width: 120px;
   height: 48px;
 
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 
 /* Navigation */
