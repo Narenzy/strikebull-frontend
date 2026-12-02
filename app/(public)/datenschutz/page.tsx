@@ -454,6 +454,53 @@ export default function DatenschutzPage() {
             </p>
           </section>
 
+          {/* Foto- und Videoaufnahmen */}
+
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>15. Foto- und Videoaufnahmen</h2>
+
+            <p className={css.legal_text}>
+              Im Rahmen von Trainings, Veranstaltungen und Vereinsaktivitäten
+              können Foto- und Videoaufnahmen erstellt werden.
+            </p>
+
+            <p className={css.legal_text}>
+              Diese Aufnahmen können zur Dokumentation des Vereinslebens, zur
+              Öffentlichkeitsarbeit sowie zur Präsentation unseres
+              Trainingsangebots verwendet werden.
+            </p>
+
+            <p className={css.legal_text}>
+              Die Veröffentlichung von Aufnahmen, auf denen Personen erkennbar
+              sind, erfolgt grundsätzlich mit deren Einwilligung, sofern kein
+              anderer gesetzlicher Rechtfertigungsgrund vorliegt.
+            </p>
+
+            <p className={css.legal_text}>
+              Die Veröffentlichung kann insbesondere auf unserer Website und
+              unserem Instagram-Profil erfolgen. Bei einer Veröffentlichung auf
+              Instagram können Personendaten auch im Ausland bearbeitet werden.
+            </p>
+
+            <p className={css.legal_text}>
+              Bei minderjährigen Teilnehmenden holen wir zusätzlich die
+              Zustimmung der gesetzlichen Vertretung ein.
+            </p>
+
+            <p className={css.legal_text}>
+              Die Einwilligung ist freiwillig und kann jederzeit mit Wirkung für
+              die Zukunft widerrufen werden. Eine Verweigerung der Einwilligung
+              hat keinen Einfluss auf die Mitgliedschaft oder die Teilnahme am
+              Training.
+            </p>
+
+            <p className={css.legal_text}>
+              Bei einem Widerruf entfernen wir die betreffenden Aufnahmen aus
+              den von uns kontrollierten Kanälen, soweit keine gesetzlichen
+              Rechtfertigungsgründe für eine weitere Verwendung bestehen.
+            </p>
+          </section>
+
           {/* Schriftarten */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>15. Schriftarten</h2>
