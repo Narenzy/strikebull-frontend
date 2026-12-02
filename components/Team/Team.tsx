@@ -55,6 +55,8 @@ export default function Team() {
               alt="Dmytro Chernenko, Cheftrainer beim Strikebull MMA Club"
               loading="lazy"
               decoding="async"
+              width={800}
+              height={1000}
             />
           </picture>
 
