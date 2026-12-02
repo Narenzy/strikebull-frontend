@@ -160,7 +160,7 @@ export default function DatenschutzPage() {
 
           {/* Backend */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>6. Backend – Render</h2>
+            <h2 className={css.legal_subtitle}>6. Backend - Render</h2>
             <p className={css.legal_text}>
               Für den Betrieb unserer serverseitigen Anwendung (Backend) nutzen
               wir Render. Die Anwendung wird in Frankfurt am Main, Deutschland,
@@ -294,7 +294,7 @@ export default function DatenschutzPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Brevo – Datenspeicherung
+                Brevo - Datenspeicherung
               </a>
               .
             </p>
@@ -570,33 +570,29 @@ export default function DatenschutzPage() {
           </section>
 
           {/* Aufbewahrung */}
+
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
               18. Aufbewahrungsdauer und Löschung
             </h2>
+
             <p className={css.legal_text}>
-              Personendaten werden grundsätzlich nur so lange aufbewahrt, wie
-              dies für den jeweiligen Bearbeitungszweck erforderlich ist oder
-              ein rechtlich zulässiger Grund für eine längere Aufbewahrung
-              besteht.
+              Personendaten werden nur so lange aufbewahrt, wie dies für den
+              jeweiligen Bearbeitungszweck erforderlich ist.
             </p>
+
             <p className={css.legal_text}>
-              Für gewöhnliche Kontaktanfragen ist eine maximale
-              Aufbewahrungsdauer von zwölf Monaten nach Abschluss der
-              Bearbeitung vorgesehen. Sind die Daten bereits früher nicht mehr
-              erforderlich, sind sie entsprechend früher zu löschen.
+              Kommt nach einer Kontaktanfrage oder einem Probetraining keine
+              Mitgliedschaft zustande, werden die Personendaten gelöscht, sobald
+              sie nicht mehr benötigt werden.
             </p>
+
             <p className={css.legal_text}>
-              Eine längere Aufbewahrung kommt insbesondere bei gesetzlichen
-              Aufbewahrungspflichten, fortbestehenden Vertragsverhältnissen oder
-              zur Geltendmachung und Abwehr von Rechtsansprüchen in Betracht.
-              Für technische Protokolle und Sicherungskopien gelten die jeweils
-              erforderlichen, gesonderten Aufbewahrungsfristen.
+              Personendaten von Vereinsmitgliedern werden während der Dauer der
+              Mitgliedschaft und, soweit erforderlich, darüber hinaus
+              aufbewahrt. Gesetzliche Aufbewahrungspflichten bleiben
+              vorbehalten.
             </p>
-            {/* TODO vor Veröffentlichung: die vereinbarte 12-Monats-Regel in
-                MongoDB, bestehenden Datensätzen, E-Mail-Postfächern, Brevo und
-                Backup-Prozessen wirksam umsetzen. Keine automatische Löschung
-                zusichern, solange diese nicht tatsächlich eingerichtet ist. */}
           </section>
 
           {/* Sicherheit */}
