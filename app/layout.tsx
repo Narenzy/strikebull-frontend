@@ -75,7 +75,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body>
         {children}
 
-        <Toaster position="top-right" richColors />
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );
