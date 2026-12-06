@@ -35,7 +35,7 @@ interface LegalInfo {
 
 export const legalInfo: LegalInfo = {
   clubName: "Strikebull MMA",
-  legalName: "Strikebull MMA",
+  legalName: "STRIKEBULL MMA CLUB",
   legalForm: "Verein",
 
   address: {
@@ -52,7 +52,7 @@ export const legalInfo: LegalInfo = {
 
   board: [
     {
-      name: "Andreas Imhof",
+      name: "Andreas Louis Imhof",
       role: "Vereinspräsident",
     },
     {
@@ -65,7 +65,11 @@ export const legalInfo: LegalInfo = {
     },
   ],
 
-  representatives: ["Andreas Imhof", "Dmytro Chernenko", "Siuzanna Chernenko"],
+  representatives: [
+    "Andreas Louis Imhof",
+    "Dmytro Chernenko",
+    "Siuzanna Chernenko",
+  ],
 
   privacy: {
     contactPerson: "Dmytro Chernenko",

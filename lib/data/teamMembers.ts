@@ -1,7 +1,7 @@
 export const teamMembers = [
   {
     id: 1,
-    name: "Andreas Imhof",
+    name: "Andreas Louis Imhof",
     role: "Vereinspräsident",
     image: "/images/mrr-fahren/trainer-2.webp",
     description: "",

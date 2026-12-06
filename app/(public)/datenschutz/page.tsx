@@ -7,14 +7,14 @@ import css from "@/components/Legal/Legal.module.css";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
   description:
-    "Informationen zur Bearbeitung und zum Schutz von Personendaten bei Strikebull MMA in Chur, Schweiz.",
+    "Informationen zur Bearbeitung und zum Schutz von Personendaten beim Strikebull MMA Club in Chur, Schweiz.",
   alternates: {
     canonical: "/datenschutz",
   },
 };
 
 export default function DatenschutzPage() {
-  const { legalName, legalForm, address, privacy, website } = legalInfo;
+  const { address, privacy, website } = legalInfo;
 
   return (
     <article className={css.legal_section} aria-labelledby="datenschutz-title">
@@ -41,7 +41,9 @@ export default function DatenschutzPage() {
               Datenschutz (DSG), die Verordnung über den Datenschutz (DSV) sowie
               gegebenenfalls weitere anwendbare Datenschutzvorschriften. Diese
               Erklärung betrifft unsere Website {website} und die damit
-              verbundenen Kontaktmöglichkeiten.
+              verbundenen Kontaktmöglichkeiten sowie die nachfolgend
+              beschriebenen Bearbeitungen im Rahmen des Vereinslebens. Die
+              Statuten vom 9. Oktober 2026 bilden den organisatorischen Rahmen.
             </p>
           </section>
 
@@ -51,9 +53,9 @@ export default function DatenschutzPage() {
               2. Verantwortlicher für die Datenbearbeitung
             </h2>
             <address className={css.legal_address}>
-              {legalName}
+              STRIKEBULL MMA CLUB
               <br />
-              Rechtsform: {legalForm}
+              Rechtsform: Verein gemäss Art. 60 ff. ZGB
               <br />
               {address.street}
               <br />
@@ -61,6 +63,12 @@ export default function DatenschutzPage() {
               <br />
               {address.country}
             </address>
+            <p className={css.legal_text}>
+              Verantwortlicher im Sinne des DSG ist der Verein selbst. Der
+              Vorstand führt gemäss Art. 9 der Statuten die laufenden Geschäfte
+              und ist für die Organisation der gesetzeskonformen
+              Datenbearbeitung zuständig.
+            </p>
             <p className={css.legal_text}>
               E-Mail:{" "}
               <a className={css.legal_link} href={`mailto:${privacy.email}`}>
@@ -72,14 +80,14 @@ export default function DatenschutzPage() {
           {/* Datenschutzkontakt */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              3. Kontaktperson für Datenschutzanfragen
+              3. Kontaktstelle für Datenschutzanfragen
             </h2>
             <p className={css.legal_text}>
               Bei Fragen zur Bearbeitung deiner Personendaten oder zur Ausübung
-              deiner Datenschutzrechte kannst du dich an folgende Kontaktperson
-              wenden:
+              deiner Datenschutzrechte kannst du dich an den Verein über die
+              folgenden Kontaktdaten wenden. Der Vorstand organisiert die
+              Bearbeitung der Anfragen:
             </p>
-            <p className={css.legal_text}>{privacy.contactPerson}</p>
             <p className={css.legal_text}>
               E-Mail:{" "}
               <a className={css.legal_link} href={`mailto:${privacy.email}`}>
@@ -123,9 +131,27 @@ export default function DatenschutzPage() {
             </p>
           </section>
 
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>
+              5. Grundsätze der Datenbearbeitung
+            </h2>
+            <p className={css.legal_text}>
+              Wir bearbeiten Personendaten nach Art. 6 DSG rechtmässig, nach
+              Treu und Glauben, verhältnismässig und für einen erkennbaren
+              Zweck. Soweit eine Rechtfertigung einer Persönlichkeitsverletzung
+              erforderlich ist, richtet sich diese nach Art. 31 DSG,
+              insbesondere nach einer Einwilligung, einem überwiegenden privaten
+              oder öffentlichen Interesse oder dem Gesetz.
+            </p>
+            <p className={css.legal_text}>
+              Für den Einsatz von Auftragsbearbeitern gelten die Voraussetzungen
+              von Art. 9 DSG.
+            </p>
+          </section>
+
           {/* Frontend-Hosting */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>5. Hosting – Vercel</h2>
+            <h2 className={css.legal_subtitle}>6. Hosting – Vercel</h2>
             <p className={css.legal_text}>
               Das Frontend unserer Website wird über Vercel Inc. (USA)
               bereitgestellt. Vercel betreibt eine international verteilte
@@ -160,7 +186,7 @@ export default function DatenschutzPage() {
 
           {/* Backend */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>6. Backend - Render</h2>
+            <h2 className={css.legal_subtitle}>7. Backend - Render</h2>
             <p className={css.legal_text}>
               Für den Betrieb unserer serverseitigen Anwendung (Backend) nutzen
               wir Render. Die Anwendung wird in Frankfurt am Main, Deutschland,
@@ -194,7 +220,7 @@ export default function DatenschutzPage() {
 
           {/* Datenbank */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>7. Datenbank - MongoDB Atlas</h2>
+            <h2 className={css.legal_subtitle}>8. Datenbank - MongoDB Atlas</h2>
             <p className={css.legal_text}>
               Kontaktanfragen werden in einer Datenbank des Dienstes MongoDB
               Atlas gespeichert. Der gewählte Standort der Datenbank befindet
@@ -228,7 +254,7 @@ export default function DatenschutzPage() {
           {/* Kontaktformular */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              8. Kontaktformular und Kontaktaufnahme
+              9. Kontaktformular und Kontaktaufnahme
             </h2>
             <p className={css.legal_text}>
               Wenn du uns über das Kontaktformular, per E-Mail oder telefonisch
@@ -268,7 +294,7 @@ export default function DatenschutzPage() {
 
           {/* E-Mail-Versand */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>9. E-Mail-Versand - Brevo</h2>
+            <h2 className={css.legal_subtitle}>10. E-Mail-Versand - Brevo</h2>
             <p className={css.legal_text}>
               Für den automatisierten Versand von E-Mails verwenden wir Brevo.
               Der Dienst übermittelt Bestätigungen an Personen, die das
@@ -305,7 +331,7 @@ export default function DatenschutzPage() {
           {/* E-Mail-Hosting */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              10. E-Mail-Hosting – Infomaniak
+              11. E-Mail-Hosting – Infomaniak
             </h2>
             <p className={css.legal_text}>
               Für unsere Vereins-E-Mail-Adresse nutzen wir den Schweizer
@@ -333,30 +359,74 @@ export default function DatenschutzPage() {
             </p>
           </section>
 
-          {/* Mitgliedschaft */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              11. Trainingsangebote und Mitgliedschaft
+              12. Trainingsangebote und Vereinsmitgliedschaft
             </h2>
             <p className={css.legal_text}>
-              Unsere Website informiert über Trainingsangebote, Probetrainings,
-              Mitgliedschaften und Abonnemente. Wenn du ein Angebot auswählst
-              und eine Anfrage absendest, bearbeiten wir diese Auswahl zusammen
-              mit deinen Kontaktangaben zur Beratung und Organisation des
-              gewünschten Angebots.
+              Eine Anfrage über die Website oder die Teilnahme an einem
+              kostenlosen Schnuppertraining begründet für sich allein keine
+              Vereinsmitgliedschaft. Über die Aufnahme aktiver Mitglieder und
+              Kämpfer entscheidet der Vorstand gemäss Art. 5 der Statuten.
             </p>
             <p className={css.legal_text}>
-              Die Datenbearbeitung im Rahmen einer tatsächlichen Mitgliedschaft
-              kann über die hier beschriebene Bearbeitung von Website-Anfragen
-              hinausgehen. Über solche zusätzlichen Bearbeitungen informieren
-              wir bei Bedarf gesondert.
+              Gemäss Art. 4 der Statuten unterscheidet der Verein zwischen
+              Aktivmitgliedern mit Stimmrecht, Aktivmitgliedern ohne Stimmrecht
+              und Passivmitgliedern. Zur Mitgliederverwaltung, Organisation des
+              Trainings und Wahrnehmung der statutarischen Rechte und Pflichten
+              können je nach konkreter Tätigkeit folgende Daten erforderlich
+              sein:
+            </p>
+            <ul className={css.legal_list}>
+              <li>Name, Kontaktdaten und gegebenenfalls Geburtsdatum</li>
+              <li>Mitgliederkategorie, Eintritts- und Austrittsdatum</li>
+              <li>
+                Angaben zu Beiträgen, Zahlungen und gegebenenfalls Stimmrecht
+              </li>
+              <li>
+                Bei Minderjährigen gegebenenfalls Angaben zur gesetzlichen
+                Vertretung
+              </li>
+              <li>
+                Bei Wettkampfteilnahme gegebenenfalls sportliche Leistungen und
+                Lizenzdaten
+              </li>
+            </ul>
+          </section>
+
+          <section className={css.legal_block}>
+            <h2 className={css.legal_subtitle}>
+              13. Sport, Ethik und besonders schützenswerte Personendaten
+            </h2>
+            <p className={css.legal_text}>
+              Gemäss Art. 2 und 3 der Statuten fördert der Verein MMA und
+              verwandte Kampfsportarten und anerkennt die Ethik-Charta sowie das
+              Doping-Statut von Swiss Olympic. Soweit für die konkrete
+              Wettkampfteilnahme, Lizenzierung oder die Anwendung dieser Regeln
+              erforderlich und rechtlich zulässig, können notwendige Daten an
+              zuständige Sportverbände, Veranstalter oder Swiss Sport Integrity
+              bekannt gegeben werden.
+            </p>
+            <p className={css.legal_text}>
+              Gesundheitsdaten, Angaben zu Verletzungen und andere besonders
+              schützenswerte Personendaten werden nur bearbeitet, soweit dies
+              für einen konkreten Zweck erforderlich und rechtlich zulässig ist.
+              Soweit eine Einwilligung erforderlich ist, wird sie ausdrücklich
+              eingeholt. Solche Angaben sollen nicht über das allgemeine
+              Kontaktformular übermittelt werden.
+            </p>
+            <p className={css.legal_text}>
+              Vor zusätzlichen, hier nicht hinreichend beschriebenen
+              Bearbeitungen informieren wir die betroffenen Personen über die
+              konkreten Zwecke, Daten, Empfänger und gegebenenfalls die
+              Bekanntgabe ins Ausland.
             </p>
           </section>
 
           {/* Cookies */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              12. Cookies und ähnliche Technologien
+              14. Cookies und ähnliche Technologien
             </h2>
             <p className={css.legal_text}>
               Cookies und vergleichbare Technologien können Informationen auf
@@ -384,7 +454,7 @@ export default function DatenschutzPage() {
 
           {/* Google Maps */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>13. Google Maps</h2>
+            <h2 className={css.legal_subtitle}>15. Google Maps</h2>
             <p className={css.legal_text}>
               Zur Darstellung unseres Trainingsstandorts bieten wir eine
               eingebundene Karte von Google Maps an. Für Nutzerinnen und Nutzer
@@ -427,7 +497,7 @@ export default function DatenschutzPage() {
           {/* Externe Links */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              14. Social Media und externe Links
+              16. Social Media und externe Links
             </h2>
             <p className={css.legal_text}>
               Unsere Website enthält externe Links, unter anderem zu Instagram
@@ -438,7 +508,7 @@ export default function DatenschutzPage() {
             <p className={css.legal_text}>
               Dort können Personendaten nach den Datenschutzbestimmungen des
               jeweiligen Anbieters bearbeitet werden. Die eingebundene Karte
-              wird gesondert in Abschnitt 13 beschrieben.
+              wird gesondert im Abschnitt Google Maps beschrieben.
             </p>
             <p className={css.legal_text}>
               Weitere Informationen:{" "}
@@ -457,7 +527,7 @@ export default function DatenschutzPage() {
           {/* Foto- und Videoaufnahmen */}
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>15. Foto- und Videoaufnahmen</h2>
+            <h2 className={css.legal_subtitle}>17. Foto- und Videoaufnahmen</h2>
 
             <p className={css.legal_text}>
               Im Rahmen von Trainings, Veranstaltungen und Vereinsaktivitäten
@@ -503,7 +573,7 @@ export default function DatenschutzPage() {
 
           {/* Schriftarten */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>15. Schriftarten</h2>
+            <h2 className={css.legal_subtitle}>18. Schriftarten</h2>
             <p className={css.legal_text}>
               Die Schriftarten Inter und Roboto werden über unsere Website
               bereitgestellt. Beim Laden dieser Schriftarten durch deinen
@@ -514,7 +584,7 @@ export default function DatenschutzPage() {
           {/* Empfänger */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              16. Bekanntgabe von Personendaten
+              19. Bekanntgabe von Personendaten
             </h2>
             <p className={css.legal_text}>
               Innerhalb des Vereins erhalten diejenigen Personen Zugang zu den
@@ -534,6 +604,13 @@ export default function DatenschutzPage() {
               <li>Infomaniak – E-Mail-Kommunikation</li>
               <li>Google – bei Aktivierung der eingebundenen Karte</li>
               <li>
+                Meta/Instagram – bei Veröffentlichung freigegebener Aufnahmen
+              </li>
+              <li>
+                Sportverbände, Wettkampfveranstalter und zuständige
+                Integritätsstellen, soweit erforderlich und rechtlich zulässig
+              </li>
+              <li>
                 Behörden und andere berechtigte Empfänger, soweit erforderlich
                 und rechtlich zulässig
               </li>
@@ -543,7 +620,7 @@ export default function DatenschutzPage() {
           {/* Ausland */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              17. Datenbekanntgabe ins Ausland
+              20. Datenbekanntgabe ins Ausland
             </h2>
             <p className={css.legal_text}>
               Unser Backend und unsere Atlas-Datenbank befinden sich in
@@ -560,10 +637,12 @@ export default function DatenschutzPage() {
               das Swiss-U.S. Data Privacy Framework zur Anwendung kommen.
             </p>
             <p className={css.legal_text}>
-              Vercel, Render, MongoDB und Google informieren über ihre Teilnahme
-              an diesem Datenschutzrahmen. Soweit kein anerkannt angemessener
-              Schutz besteht, sind die Voraussetzungen von Art. 16 oder 17 DSG
-              zu beachten, beispielsweise geeignete vertragliche Garantien.
+              Die Anwendbarkeit des Swiss-U.S. Data Privacy Framework hängt vom
+              konkreten Empfänger und dessen gültiger Zertifizierung ab. Soweit
+              kein anerkannt angemessener Schutz besteht, sind die
+              Voraussetzungen von Art. 16 oder 17 DSG zu erfüllen, etwa durch
+              geeignete vertragliche Garantien oder eine gesetzlich zulässige
+              Ausnahme.
             </p>
             <p className={css.legal_text}>
               Informationen zu den Datenschutzrahmen und Vertragsbedingungen der
@@ -620,7 +699,7 @@ export default function DatenschutzPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              18. Aufbewahrungsdauer und Löschung
+              21. Aufbewahrungsdauer und Löschung
             </h2>
 
             <p className={css.legal_text}>
@@ -635,16 +714,22 @@ export default function DatenschutzPage() {
             </p>
 
             <p className={css.legal_text}>
-              Personendaten von Vereinsmitgliedern werden während der Dauer der
-              Mitgliedschaft und, soweit erforderlich, darüber hinaus
-              aufbewahrt. Gesetzliche Aufbewahrungspflichten bleiben
-              vorbehalten.
+              Personendaten von Vereinsmitgliedern werden während der
+              Mitgliedschaft und danach nur so lange aufbewahrt, wie dies
+              insbesondere für gesetzliche Pflichten, offene Beitragsforderungen
+              oder die Geltendmachung bzw. Abwehr von Rechtsansprüchen
+              erforderlich ist. Das Ende eines Trainingsabonnements ist nicht
+              zwingend mit dem Ende der Vereinsmitgliedschaft gemäss Art. 5 und
+              6 der Statuten gleichzusetzen. Nicht mehr benötigte Daten werden
+              gelöscht oder anonymisiert. Dies gilt auch für E-Mails, Protokolle
+              und Sicherungskopien unter Berücksichtigung ihrer jeweiligen
+              Löschzyklen.
             </p>
           </section>
 
           {/* Sicherheit */}
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>19. Datensicherheit</h2>
+            <h2 className={css.legal_subtitle}>22. Datensicherheit</h2>
             <p className={css.legal_text}>
               Zum Schutz von Personendaten vor unberechtigtem Zugriff, Verlust,
               Missbrauch und unbeabsichtigter Veränderung sind angemessene
@@ -663,7 +748,7 @@ export default function DatenschutzPage() {
           {/* Rechte */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              20. Rechte der betroffenen Personen
+              23. Rechte der betroffenen Personen
             </h2>
             <p className={css.legal_text}>
               Nach Massgabe des anwendbaren Datenschutzrechts stehen dir
@@ -699,7 +784,7 @@ export default function DatenschutzPage() {
           {/* Aufsichtsbehörde */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              21. Datenschutzaufsichtsbehörde
+              24. Datenschutzaufsichtsbehörde
             </h2>
             <p className={css.legal_text}>
               Wenn du der Ansicht bist, dass die Bearbeitung deiner
@@ -724,7 +809,7 @@ export default function DatenschutzPage() {
           {/* Änderungen */}
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              22. Änderungen der Datenschutzerklärung
+              25. Änderungen der Datenschutzerklärung
             </h2>
             <p className={css.legal_text}>
               Wir können diese Datenschutzerklärung anpassen, wenn sich unsere
