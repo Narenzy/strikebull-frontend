@@ -15,7 +15,7 @@ export const teamMembers = [
   },
   {
     id: 3,
-    name: "Suzanna Chernenko",
+    name: "Siuzanna Chernenko",
     role: "Kassierin",
     image: "/images/mrr-fahren/trainer-2.webp",
     description: "",

@@ -60,12 +60,12 @@ export const legalInfo: LegalInfo = {
       role: "Vizepräsident und Cheftrainer",
     },
     {
-      name: "Susanna Chernenko",
+      name: "Siuzanna Chernenko",
       role: "Kassierin",
     },
   ],
 
-  representatives: ["Andreas Imhof", "Dmytro Chernenko"],
+  representatives: ["Andreas Imhof", "Dmytro Chernenko", "Siuzanna Chernenko"],
 
   privacy: {
     contactPerson: "Dmytro Chernenko",

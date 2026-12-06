@@ -153,27 +153,7 @@ export default function AgbPage() {
           </section>
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              7. Austritt und vorzeitige Beendigung
-            </h2>
-            <p className={css.legal_text}>
-              Du kannst die vorzeitige Beendigung deines Trainingsabonnements
-              schriftlich oder per E-Mail erklären. Der Verein bestätigt das
-              Beendigungsdatum. Das Abonnement endet frühestens mit Eingang der
-              Erklärung, sofern kein früheres Datum vereinbart wird oder ein
-              gesetzlicher Anspruch besteht.
-            </p>
-            <p className={css.legal_text}>
-              Der Austritt aus dem Verein richtet sich nach den Statuten und
-              Art. 70 ZGB. Ein einvernehmlicher früherer Austritt bleibt
-              möglich. Eine blosse Abwesenheit vom Training gilt nicht als
-              Austritt. Gesetzliche Kündigungs- und Austrittsrechte bleiben
-              unberührt.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>8. Rückerstattung</h2>
+            <h2 className={css.legal_subtitle}>7. Rückerstattung</h2>
             <p className={css.legal_text}>
               Bei vorzeitiger Beendigung eines vorausbezahlten Abonnements wird
               der Preis der bis zum Beendigungsdatum verstrichenen nutzbaren
@@ -198,7 +178,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              9. Krankheit, Verletzung und Sistierung
+              8. Krankheit, Verletzung und Sistierung
             </h2>
             <p className={css.legal_text}>
               Bei krankheits- oder verletzungsbedingter Trainingsunfähigkeit von
@@ -218,7 +198,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              10. Mindestalter und Minderjährige
+              9. Mindestalter und Minderjährige
             </h2>
             <p className={css.legal_text}>
               Die Teilnahme am Training ist ab dem vollendeten 16. Lebensjahr
@@ -234,7 +214,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              11. Trainingsregeln und Gesundheit
+              10. Trainingsregeln und Gesundheit
             </h2>
             <p className={css.legal_text}>
               Alle Teilnehmenden behandeln einander respektvoll, halten sich an
@@ -258,7 +238,7 @@ export default function AgbPage() {
           </section>
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>12. Haftung</h2>
+            <h2 className={css.legal_subtitle}>11. Haftung</h2>
             <p className={css.legal_text}>
               MMA ist eine Kontaktsportart mit sporttypischen
               Verletzungsrisiken. Der Verein und die Trainingsleitung haben die
@@ -278,7 +258,7 @@ export default function AgbPage() {
           </section>
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>13. Versicherung</h2>
+            <h2 className={css.legal_subtitle}>12. Versicherung</h2>
             <p className={css.legal_text}>
               Die Teilnehmenden sorgen selbst für einen ausreichenden Kranken-
               und Unfallversicherungsschutz und prüfen, ob die ausgeübten
@@ -291,7 +271,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              14. Zahlungsverzug und Ausschluss
+              13. Zahlungsverzug und Ausschluss
             </h2>
             <p className={css.legal_text}>
               Bei ausstehenden fälligen Zahlungen kann der Verein nach
@@ -318,7 +298,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              15. Trainingsangebot und Änderungen
+              14. Trainingsangebot und Änderungen
             </h2>
             <p className={css.legal_text}>
               Organisatorisch notwendige Änderungen des Trainingsplans werden
@@ -332,7 +312,7 @@ export default function AgbPage() {
           </section>
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>16. Datenschutz</h2>
+            <h2 className={css.legal_subtitle}>15. Datenschutz</h2>
             <p className={css.legal_text}>
               Personendaten werden nach dem anwendbaren schweizerischen
               Datenschutzrecht bearbeitet. Informationen zur Bearbeitung von
@@ -348,7 +328,7 @@ export default function AgbPage() {
 
           <section className={css.legal_block}>
             <h2 className={css.legal_subtitle}>
-              17. Anwendbares Recht und Gerichtsstand
+              16. Anwendbares Recht und Gerichtsstand
             </h2>
             <p className={css.legal_text}>
               Es gilt schweizerisches Recht, unter Vorbehalt zwingender
@@ -360,7 +340,7 @@ export default function AgbPage() {
           </section>
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>18. Kontakt</h2>
+            <h2 className={css.legal_subtitle}>17. Kontakt</h2>
             <p className={css.legal_text}>
               Bei Fragen zu Mitgliedschaft, Abonnement, Kündigung oder
               Rückerstattung kannst du dich an den Verein wenden:{" "}
