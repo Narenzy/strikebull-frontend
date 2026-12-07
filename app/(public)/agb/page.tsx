@@ -1,364 +1,180 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { legalInfo } from "@/lib/data/legal";
 import css from "@/components/Legal/Legal.module.css";
 
 export const metadata: Metadata = {
-  title: "Allgemeine Geschäftsbedingungen (AGB)",
-  description:
-    "Bedingungen für Mitgliedschaft, Abonnemente und Training bei Strikebull MMA in Chur.",
+  title: "Statuten",
+  description: "Statuten des Vereins STRIKEBULL MMA CLUB in Chur.",
   alternates: { canonical: "/agb" },
+  robots: { index: false, follow: true },
 };
 
-// ENTWURF: Vor Veröffentlichung durch das zuständige Vereinsorgan genehmigen.
-// Statuten, Altersgrenze, Tarifberechtigung, Rückerstattung, Sistierung und
-// Ausschlussverfahren mit dem Mitgliedschaftsformular abgleichen.
+// Entwurf: Erst nach gültigem Beschluss der Vereinsversammlung veröffentlichen.
+// Danach Beschlussdatum im Hinweis ergänzen und robots.index auf true setzen.
+const articles = [
+  {
+    "title": "ART. 1 NAME UND SITZ",
+    "paragraphs": [
+      "Unter dem Namen STRIKEBULL MMA CLUB besteht ein Verein im Sinne von Art. 60 ff. ZGB.",
+      "Der Verein ist parteipolitisch und konfessionell neutral.",
+      "Der Sitz des Vereins befindet sich in Chur (GR)."
+    ]
+  },
+  {
+    "title": "ART. 2 ZWECK",
+    "paragraphs": [
+      "Der Verein bezweckt:",
+      "Die Förderung und Verbreitung von Mixed Martial Arts (MMA) sowie verwandten Kampfsportdisziplinen (wie Boxen, Kickboxen, Grappling und Ringen) als Breitensport sowie als Leistungssport in Graubünden und Umgebung.",
+      "Die Bereitstellung einer professionellen und sicheren Trainingsumgebung für die Athletinnen und Athleten mit optimalen Ausbildungs-, Wettkampf- und Fördermöglichkeiten.",
+      "Die Unterstützung der physischen, psychischen und sozialen Entwicklung von Mitgliedern und insbesondere jungen Athleten unter Berücksichtigung pädagogischer und sportwissenschaftlicher Erkenntnisse.",
+      "Die Wahrung und Vermittlung ethischer Werte, Disziplin, Respekt und die Prinzipien des Fairplay innerhalb und ausserhalb der sportlichen Gemeinschaft."
+    ]
+  },
+  {
+    "title": "ART. 3 ETHIK UND ANTIDOPING",
+    "paragraphs": [
+      "Der Verein setzt sich für einen gesunden, respektvollen, fairen und erfolgreichen Sport ein. Er anerkennt die aktuelle Ethik-Charta von Swiss Olympic (9-Prinzipien, vgl. https://www.swissolympic.ch/verbaende/werte-ethik/ethik-charta.html) und macht deren Prinzipien bei seinen Mitgliedern bekannt.",
+      "Der Verein unterstellt sich dem Doping-Statut von Swiss Olympic. Die entsprechenden Bestimmungen sind namentlich für seine Organe, Mitarbeitenden, Mitglieder, Athleten, Coaches und Funktionäre anwendbar.",
+      "Mutmassliche Verstösse werden im Rahmen ihrer Zuständigkeit von Swiss Sport Integrity (SSI) untersucht."
+    ]
+  },
+  {
+    "title": "ART. 4 MITGLIEDERKATEGORIEN",
+    "paragraphs": [
+      "Der Verein umfasst folgende Mitgliederkategorien:",
+      "Aktivmitglieder mit Stimmrecht: Personen (Vorstand Trainer:innen, verdiente Mitglieder), welche sich in der operativen/strategischen Führung des Vereins engagieren (unter Vorbehalt von Art.8.4).",
+      "Aktivmitglieder ohne Stimmrecht: Personen (Athleten:innen, Kämpfer:innen, Trainingsteilnehmer:innen), welche aktiv am Trainingsbetrieb und/oder am Vereinsleben teilnehmen.",
+      "Passivmitglieder: Personen, welche den Verein finanziell oder ideell unterstützen, jedoch nicht aktiv trainieren."
+    ]
+  },
+  {
+    "title": "ART. 5 VEREINSEINTRITT UND-AUSTRITT",
+    "paragraphs": [
+      "Über den Eintritt von aktiven Mitgliedern und Kämpfern entscheidet der Vorstand.",
+      "Der ordentliche Austritt aus dem Verein ist dem Vorstand schriftlich mitzuteilen. Er ist jeweils auf Ende Juni oder Ende Dezember möglich (1. Semester: Januar - Juni; 2. Semester: Juli - Dezember).",
+      "Das zwingende gesetzliche Austrittsrecht nach Art. 70 Abs. 2 ZGB und ein Austritt aus wichtigem Grund bleiben vorbehalten.",
+      "Bei einem Austritt während des laufenden Semesters wird der Mitgliederbeitrag für das gesamte Semester geschuldet. Massgebend sind die nach Art. 13 vereinbarten und geschuldeten Beiträge; zwingende gesetzliche Ansprüche und Austrittsrechte bleiben vorbehalten."
+    ]
+  },
+  {
+    "title": "ART. 6 AUSSCHLUSS",
+    "paragraphs": [
+      "Ein Mitglied kann jederzeit durch den Vorstand ohne Angabe von Gründen ausgeschlossen werden.",
+      "Ein Ausschluss erfolgt insbesondere bei:",
+      "Grob unsportlichem Verhalten oder unzulässiger Gewaltanwendung ausserhalb des Gyms (z.B. Strassenkämpfe).",
+      "Vorsätzlicher Verletzung der Statuten, des in Art. 3 erwähnten Doping-Statuts oder der Ethik-Charta von Swiss Olympic sowie bei Nichtbezahlung der Beiträge.",
+      "Das gesetzliche Anfechtungsrecht wegen Verletzung des Gesetzes oder der Statuten nach Art. 75 ZGB bleibt unter Beachtung von Art. 72 ZGB vorbehalten."
+    ]
+  },
+  {
+    "title": "ART. 7 VERSICHERUNG UND HAFTUNG",
+    "paragraphs": [
+      "Die Athletinnen und Athleten (Kämpfer) sind für ihren Versicherungsschutz (Unfall- und Haftpflichtversicherung) selber verantwortlich.",
+      "Die Teilnahme am Training, Sparring und an Wettkämpfen ist mit sporttypischen Risiken verbunden. Der Verein haftet für Verletzungen, Sachschäden und Diebstähle nach den gesetzlichen Bestimmungen. Ein Haftungsausschluss gilt nur im gesetzlich zulässigen Umfang; insbesondere bleiben die Haftung für Vorsatz und grobe Fahrlässigkeit sowie zwingende Haftungsvorschriften unberührt."
+    ]
+  },
+  {
+    "title": "ART. 8 DIE VEREINSVERSAMMLUNG (VV)",
+    "paragraphs": [
+      "1. Vereinsversammlung (VV) und Anträge: Das oberste Organ des Vereins ist die Vereinsversammlung (VV). Die ordentliche VV findet jährlich, in der Regel im Frühjahr statt. Die Einladung erfolgt mindestens 21 Tage im Voraus schriftlich oder per E-Mail unter Angabe der Traktanden. Anträge von Mitgliedern zu den Traktanden müssen mindestens 10 Tage vor der Versammlung schriftlich und begründet beim Vorstand eingereicht werden. Nachträgliche Anträge sowie Anträge auf Abänderung der Traktandenliste oder die Behandlung nicht traktandierter Geschäfte an der VV sind ausgeschlossen. Fristgerecht eingereichte Anträge sind den Mitgliedern vor der Versammlung mitzuteilen und gehörig anzukündigen.",
+      "2. Ausserordentliche Vereinsversammlung (a.o. VV): Eine ausserordentliche Vereinsversammlung wird auf Beschluss des Vorstandes oder auf schriftliches, begründetes Begehren von mindestens einem Fünftel (1/5) der Aktivmitglieder mit Stimmrecht oder von mindestens einem Fünftel sämtlicher Vereinsmitglieder (Art. 64 Abs. 3 ZGB) einberufen. An einer a.o. VV können ausschliesslich diejenigen Geschäfte behandelt und beschlossen werden, die in der Einladung gehörig angekündigt wurden; bei einem Mitgliederbegehren sind dessen Gegenstände aufzunehmen.",
+      "3. Wahl und Amtsdauer des Vorstands: Die Mitglieder des Vorstands ( einschliesslich des Präsidenten ) werden von der VV für eine Amtszeit von vier Jahren gewählt. Eine Wiederwahl ist unbegrenzt zulässig. Die Amtszeit endet erst mit der rechtsgültigen Wahl eines Nachfolgers. Der Vorstand bleibt bis zu diesem Zeitpunkt vollumfänglich im Amt. Die vorzeitige Abberufung eines Vorstandsmitglieds durch die VV ist nur aus wichtigen Gründen zulässig (gemäss Art. 65 Abs. 2 und 3 ZGB).",
+      "4. Stimmberechtigung: Stimm- und wahlberechtigt sind ausschliesslich Aktivmitglieder mit Stimmrecht ab dem vollendeten 18. Altersjahr (Volljährigkeit), sofern sie dem Verein seit mindestens 12 Monaten ununterbrochen angehören und alle fälligen Mitgliederbeiträge vollständig bezahlt haben. Aktivmitglieder ohne Stimmrecht, minderjährige Mitglieder sowie Passivmitglieder haben eine beratende Stimme, jedoch kein Stimm- und Wahlrecht.",
+      "5. Beschlussfassung: Die VV fasst ihre Beschlüsse mit dem einfachen Mehr der abgegebenen Stimmen, sofern das Gesetz oder diese Statuten nichts anderes vorschreiben. Für Statutenänderungen ist eine Zwei-Drittel-Mehrheit (2/3) der anwesenden stimmberechtigten Mitglieder erforderlich. Für die vorzeitige Abberufung eines Vorstandsmitglieds ist eine Zwei-Drittel-Mehrheit (2/3) der anwesenden stimmberechtigten Mitglieder des Vereins erforderlich (vorbehaltlich des zwingenden Abberufungsrechts gemäss Art. 65 Abs. 3 ZGB).",
+      "6. Ausstand: Bei Rechtsgeschäften und Rechtsstreitigkeiten im Sinne von Art. 68 ZGB gilt der gesetzliche Stimmrechtsausschluss.",
+      "7. Aufsicht: Die VV beaufsichtigt die Vereinsorgane und entscheidet über die ihr nach Gesetz oder Statuten vorbehaltenen Geschäfte. Die gesetzliche Abberufungsbefugnis bleibt gewahrt."
+    ]
+  },
+  {
+    "title": "ART. 9 DER VORSTAND (VS)",
+    "paragraphs": [
+      "Der Vorstand führt die laufenden Geschäfte, bestimmt den Cheftrainer (Headcoach), kann sportliche Kommissionen (wie das Trainer-Komitee) einsetzen und vertritt den Verein gegen aussen.",
+      "Trainer - Komitee: Der Vorstand setzt ein ständiges oder temporäres Fachorgan names “Trainer - Komitee” ein, welches sich aus dem Cheftrainer (Headcoach) und weiteren vom Vorstand ernannten Trainern:innen zusammensetzt.",
+      "Er besteht aus mindestens drei Mitgliedern: Präsident/in, Vizepräsident/in, Kassier/in (Finanzen).",
+      "Der Vorstand ist befugt, über alle Ausgaben zu entscheiden, die im Rahmen des genehmigten Budgets liegen, sowie über ausserordentliche Ausgaben bis zu einem Betrag von CHF 5'000.",
+      "Der Vorstand führt die Buchhaltung nach Art. 69a ZGB. Soweit eine gesetzliche Handelsregisterpflicht besteht, sind insbesondere die Vorschriften über Mitgliederverzeichnis und Vertretung nach Art. 61a und 69 ZGB einzuhalten."
+    ]
+  },
+  {
+    "title": "ART. 10 REVISIONSSTELLE",
+    "paragraphs": [
+      "Die VV wählt jährlich einen Rechnungsrevisor, welcher nicht dem Vorstand angehören darf. Der Revisor prüft die Jahresrechnung und den Kassenbericht des Kassiers und stellt der VV schriftlich Antrag auf Decharge-Erteilung (Entlastung) des Vorstands.",
+      "Eine gesetzlich vorgeschriebene Revision nach Art. 69b ZGB bleibt vorbehalten."
+    ]
+  },
+  {
+    "title": "ART. 11 ZEICHNUNGSBERECHTIGUNG",
+    "paragraphs": [
+      "Der/die Präsident/in besitzt das Recht zur Einzelunterschrift und zeichnet für den Verein rechtsverbindlich.",
+      "Im Falle seiner/ihrer Verhinderung zeichnet der/die Vizepräsident/in kollektiv zu zweien mit dem/der Kassierer/in.",
+      "Für die laufende Kasse und das Bankkontokorrent des Vereins hat  Kassier/in Einzelunterschrift."
+    ]
+  },
+  {
+    "title": "ART. 12 VEREINSJAHR",
+    "paragraphs": [
+      "Das Vereinsjahr entspricht dem Kalenderjahr und dauert vom 1. Januar bis zum 31. Dezember."
+    ]
+  },
+  {
+    "title": "ART. 13 EINNAHMEN",
+    "paragraphs": [
+      "Die Einnahmen des Vereins setzen sich vor allem zusammen aus:",
+      "Mitglieder-, Trainings- und Semesterbeiträgen. Die Jahresmitgliedschaft für Aktivmitglieder (Erwachsene) beträgt 450.- CHF, eine Halbjahresmitgliedschaft 250.- CHF, eine Monatsmitgliedschaft 60.- CHF. Einzeltrainings kosten 15 CHF pro Trainingseinheit, Studenten, Schüler und Lehrlinge erhalten 50.- Rabatt auf das Jahresabonnement (400.- CHF). Schnuppertrainings sind gratis.",
+      "Einnahmen aus der Organisation von Kampfsport-Veranstaltungen, Galas, Seminaren und Interclub-Sparrings.",
+      "Sponsorenbeiträgen, Gönnergeldern und Spenden.",
+      "Öffentlichen Fördergeldern."
+    ]
+  },
+  {
+    "title": "ART. 14 AUSGABEN",
+    "paragraphs": [
+      "Die Finanzen werden insbesondere verwendet für:",
+      "Miete für den Trainingsbetrieb und Unterhalt der Trainingsinfrastruktur.",
+      "Personalkosten und Entschädigungen für Trainer und Instruktoren.",
+      "Anschaffung von Teamausrüstung und Lizenzen für Kämpfer bei Verbänden.",
+      "Veranstaltungen des Vereins."
+    ]
+  },
+  {
+    "title": "ART. 15 HAFTUNG",
+    "paragraphs": [
+      "Für die Verbindlichkeiten des Vereins haftet ausschliesslich das Vereinsvermögen (Art. 75a ZGB). Eine persönliche Haftung allein aufgrund der Mitgliedschaft oder Vorstandsfunktion besteht nicht. Die gesetzliche persönliche Verantwortlichkeit für eigenes schuldhaftes Handeln, insbesondere nach Art. 55 Abs. 3 ZGB, bleibt vorbehalten."
+    ]
+  },
+  {
+    "title": "ART. 16 AUFLÖSUNG DES VEREINS",
+    "paragraphs": [
+      "Die Auflösung des Vereins kann nur an einer zu diesem Zweck einberufenen ausserordentlichen VV mit einer Mehrheit von 3/4 der Stimmen aller anwesenden stimmberechtigten Mitglieder beschlossen werden.",
+      "Bei einer Auflösung fällt das verbleibende Vermögen an eine steuerbefreite juristische Person in der Schweiz mit ähnlichem Zweck.",
+      "Die gesetzlichen Auflösungsgründe nach Art. 77 und 78 ZGB bleiben vorbehalten."
+    ]
+  }
+];
 
-export default function AgbPage() {
-  const { legalName, address, email } = legalInfo;
-
+export default function StatutenPage() {
   return (
-    <article className={css.legal_section} aria-labelledby="agb-title">
+    <article className={css.legal_section} aria-labelledby="statuten-title">
       <div className={`container ${css.legal_container}`}>
         <header className={css.legal_heading}>
           <p className={css.legal_label}>RECHTLICHE INFORMATIONEN</p>
-          <h1 className={css.legal_title} id="agb-title">
-            Allgemeine Geschäftsbedingungen (AGB)
-          </h1>
+          <h1 className={css.legal_title} id="statuten-title">Statuten</h1>
         </header>
-
         <div className={css.legal_content}>
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              1. Geltungsbereich und Verein
-            </h2>
-            <p className={css.legal_text}>
-              Diese AGB regeln die Teilnahme am Training, den Abschluss von
-              Trainingsabonnementen und die damit verbundenen vertraglichen
-              Beziehungen mit dem Verein {legalName}. Für die vereinsrechtliche
-              Mitgliedschaft gelten ergänzend die Statuten des Vereins.
-              Zwingendes Recht und die Statuten gehen diesen AGB vor, soweit die
-              vereinsrechtlichen Angelegenheiten betroffen sind.
-            </p>
-            <address className={css.legal_address}>
-              {legalName}
-              <br />
-              {address.street}
-              <br />
-              {address.postalCode} {address.city}
-              <br />
-              {address.country}
-              <br />
-              <a className={css.legal_link} href={`mailto:${email}`}>
-                {email}
-              </a>
-            </address>
+            <h2 className={css.legal_subtitle}>STRIKEBULL MMA CLUB</h2>
+            <p className={css.legal_text}>Entwurf einer Teilrevision der am 9. Oktober 2026 beschlossenen Statuten. Inkrafttreten erst nach gültigem Beschluss der Vereinsversammlung.</p>
           </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              2. Aufnahme und Vertragsabschluss
-            </h2>
-            <p className={css.legal_text}>
-              Eine Anfrage über die Website ist unverbindlich und begründet
-              weder eine Mitgliedschaft noch eine Zahlungspflicht. Nach einem
-              Probetraining kannst du dich freiwillig für eine Mitgliedschaft
-              entscheiden. Dazu reichst du den ausgefüllten und unterzeichneten
-              Mitgliedschaftsantrag bei einer bevollmächtigten Person ein.
-            </p>
-            <p className={css.legal_text}>
-              Die Aufnahme erfolgt durch das gemäss Statuten zuständige Organ.
-              Ein Trainingsabonnement kommt durch die gegenseitige Zustimmung zu
-              den vereinbarten Konditionen zustande. Vor Vertragsabschluss
-              erhältst du Gelegenheit, die AGB, Statuten und Hausordnung
-              einzusehen. Die Aufnahme und das Abonnement werden bestätigt.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>3. Probetraining</h2>
-            <p className={css.legal_text}>
-              Das Probetraining ist kostenlos und unverbindlich. Die Teilnahme
-              erfolgt nach Absprache und im Rahmen der verfügbaren Kapazitäten.
-              Bring geeignete Sportkleidung (T-Shirt und Shorts) sowie, soweit
-              für das Training erforderlich, geeignete Schuhe mit. Handschuhe,
-              Mundschutz und weitere Schutzausrüstung sind entsprechend der
-              Trainingsform und den Anweisungen der Trainingsleitung zu
-              verwenden. Auf der Trainingsmatte gelten die Hygiene- und
-              Schuhregeln des Vereins.
-            </p>
-            <p className={css.legal_text}>
-              Ohne erforderliche Schutzausrüstung oder bei Sicherheitsbedenken
-              kann die Trainingsleitung einzelne Übungen oder die Teilnahme
-              untersagen. Eine Verpflichtung zum Kauf eines Abonnements entsteht
-              durch das Probetraining nicht.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>4. Abonnemente und Preise</h2>
-            <p className={css.legal_text}>
-              Die angebotenen Abonnemente kosten:
-            </p>
-            <ul className={css.legal_list}>
-              <li>Studierende, 6 Monate: CHF 200</li>
-              <li>Studierende, 12 Monate: CHF 400</li>
-              <li>Regulärer Tarif, 6 Monate: CHF 250</li>
-              <li>Regulärer Tarif, 12 Monate: CHF 450</li>
-            </ul>
-            <p className={css.legal_text}>
-              Für den Studierendentarif ist ein gültiger Nachweis des
-              Studierendenstatus bei Abschluss oder Verlängerung erforderlich.
-              Der reguläre Tarif gilt auch für zugelassene Minderjährige, sofern
-              keine andere Tarifberechtigung vereinbart wurde. Der Gesamtpreis
-              und allfällige weitere statutarisch geschuldete Beiträge werden
-              vor Vertragsabschluss transparent offengelegt. Preisänderungen
-              gelten nur für künftig abgeschlossene oder verlängerte
-              Abonnemente, nicht rückwirkend.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>5. Zahlungsbedingungen</h2>
-            <p className={css.legal_text}>
-              Zahlungsart und Fälligkeit werden vor dem Abschluss des
-              Abonnements mit der zuständigen Person vereinbart und
-              festgehalten. Eine Ratenzahlung ist nur bei entsprechender
-              Vereinbarung möglich. Mitgliederbeiträge richten sich nach den
-              Statuten und den darauf gestützten Beschlüssen des zuständigen
-              Vereinsorgans.
-            </p>
-            <p className={css.legal_text}>
-              Bei ausbleibender Zahlung erfolgt eine schriftliche Mahnung mit
-              angemessener Nachfrist. Die gesetzlichen Regeln über den
-              Schuldnerverzug bleiben vorbehalten (Art. 102 ff. OR).
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>6. Laufzeit und Verlängerung</h2>
-            <p className={css.legal_text}>
-              Das Abonnement gilt ab dem vereinbarten Startdatum für sechs oder
-              zwölf Monate. Es endet ohne automatische Verlängerung mit Ablauf
-              der vereinbarten Laufzeit, vorbehaltlich einer vereinbarten
-              Sistierung. Eine Verlängerung setzt deine ausdrückliche Zustimmung
-              voraus. Bei lückenloser Verlängerung beginnt das neue Abonnement
-              unmittelbar nach Ablauf des bisherigen Abonnements.
-            </p>
-            <p className={css.legal_text}>
-              Ohne Verlängerung endet die Trainingsberechtigung aus dem
-              Abonnement. Das Ende eines Abonnements ist nicht automatisch mit
-              dem Ende der vereinsrechtlichen Mitgliedschaft gleichzusetzen.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>7. Rückerstattung</h2>
-            <p className={css.legal_text}>
-              Bei vorzeitiger Beendigung eines vorausbezahlten Abonnements wird
-              der Preis der bis zum Beendigungsdatum verstrichenen nutzbaren
-              Vertragsdauer anteilig berechnet. Die Differenz zum bezahlten
-              Betrag wird zurückerstattet. Volle Abonnementmonate werden mit dem
-              vereinbarten Gesamtpreis geteilt durch die Anzahl der
-              Vertragsmonate berechnet; angebrochene Abonnementmonate werden
-              nach dem Anteil der Kalendertage des jeweiligen Abonnementmonats
-              berechnet. Das Ergebnis wird auf Rappen gerundet. Genehmigte
-              Sistierungszeiten werden nicht als nutzbare Dauer angerechnet.
-              Eine pauschale Kündigungsgebühr wird nicht erhoben.
-            </p>
-            <p className={css.legal_text}>
-              Beispiel: Bei einem vollständig bezahlten Abonnement von CHF 250
-              für sechs Monate beträgt die Rückerstattung nach zwei vollen
-              nutzbaren Monaten CHF 166.67. Die Rückerstattung erfolgt nach
-              Abrechnung. Gesetzliche Ansprüche, insbesondere bei nicht
-              erbrachten Leistungen des Vereins, bleiben vorbehalten. Rein
-              statutarische Mitgliederbeiträge sind davon zu unterscheiden.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              8. Krankheit, Verletzung und Sistierung
-            </h2>
-            <p className={css.legal_text}>
-              Bei krankheits- oder verletzungsbedingter Trainingsunfähigkeit von
-              mindestens 14 aufeinanderfolgenden Tagen kannst du eine kostenlose
-              Sistierung des Abonnements beantragen. Informiere den Verein
-              möglichst frühzeitig und reiche einen geeigneten Nachweis der
-              Trainingsunfähigkeit und ihrer Dauer ein. Eine Diagnose ist
-              grundsätzlich nicht erforderlich.
-            </p>
-            <p className={css.legal_text}>
-              Bei bestätigter Sistierung verlängert sich die Laufzeit um den
-              anerkannten Zeitraum. Bei längerfristiger Trainingsunfähigkeit ist
-              eine vorzeitige Beendigung mit anteiliger Rückerstattung möglich.
-              Weitergehende gesetzliche Rechte bleiben vorbehalten.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              9. Mindestalter und Minderjährige
-            </h2>
-            <p className={css.legal_text}>
-              Die Teilnahme am Training ist ab dem vollendeten 16. Lebensjahr
-              möglich. Bei Personen unter 18 Jahren verlangt der Verein vor dem
-              Probetraining und vor Abschluss einer Mitgliedschaft oder eines
-              Abonnements die schriftliche Zustimmung der gesetzlichen
-              Vertretung. Die Trainingsleitung berücksichtigt Alter, Erfahrung
-              und körperliche Voraussetzungen bei der Auswahl der Übungen. Die
-              gesetzlichen Regeln über die Handlungsfähigkeit bleiben
-              vorbehalten (Art. 14, 19 und 19a ZGB).
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              10. Trainingsregeln und Gesundheit
-            </h2>
-            <p className={css.legal_text}>
-              Alle Teilnehmenden behandeln einander respektvoll, halten sich an
-              die Sicherheits- und Hygienevorschriften und befolgen die
-              Anweisungen der Trainingsleitung. Sie nehmen Rücksicht auf das
-              eigene Wohlbefinden und auf die Gesundheit der Trainingspartner.
-              Gefährdungen, absichtliche Verletzungen, Diskriminierung und
-              Gewalt ausserhalb der erlaubten Trainingsübungen sind untersagt.
-            </p>
-            <p className={css.legal_text}>
-              Bei gesundheitlichen Bedenken ist die Teilnahme an den
-              betreffenden Übungen zu unterlassen und die Trainingsleitung über
-              notwendige Einschränkungen zu informieren. Bei Bedarf ist
-              vorgängig medizinischer Rat einzuholen. Weitere Regeln findest du
-              in unserer{" "}
-              <Link className={css.legal_link} href="/hausordnung">
-                Hausordnung
-              </Link>
-              .
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>11. Haftung</h2>
-            <p className={css.legal_text}>
-              MMA ist eine Kontaktsportart mit sporttypischen
-              Verletzungsrisiken. Der Verein und die Trainingsleitung haben die
-              ihnen obliegenden Sorgfalts- und Sicherheitspflichten einzuhalten.
-              Die Teilnehmenden sind verpflichtet, die Sicherheitsregeln zu
-              beachten und keine vermeidbaren Risiken für andere zu schaffen.
-            </p>
-            <p className={css.legal_text}>
-              Die Haftung des Vereins, seiner Organe, Hilfspersonen und der
-              Teilnehmenden richtet sich nach den anwendbaren gesetzlichen
-              Bestimmungen, insbesondere Art. 41 und 97 ff. OR. Es erfolgt kein
-              pauschaler Haftungsausschluss. Die Haftung für Absicht und grobe
-              Fahrlässigkeit sowie zwingende Haftungsansprüche bleiben
-              unberührt. Dies gilt auch für Schäden an persönlichen
-              Gegenständen.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>12. Versicherung</h2>
-            <p className={css.legal_text}>
-              Die Teilnehmenden sorgen selbst für einen ausreichenden Kranken-
-              und Unfallversicherungsschutz und prüfen, ob die ausgeübten
-              Trainings- und gegebenenfalls Wettkampfformen versichert sind.
-              Eine Privathaftpflichtversicherung wird empfohlen. Die
-              gesetzlichen Pflichten und die Haftung des Vereins bleiben hiervon
-              unberührt.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              13. Zahlungsverzug und Ausschluss
-            </h2>
-            <p className={css.legal_text}>
-              Bei ausstehenden fälligen Zahlungen kann der Verein nach
-              schriftlicher Mahnung und erfolglosem Ablauf einer angemessenen
-              Nachfrist den Trainingszugang verhältnismässig vorübergehend
-              einschränken, soweit dies rechtlich und vertraglich zulässig ist.
-              Besteht der Rückstand nach zwei Monaten ab Fälligkeit weiterhin,
-              kann das zuständige Vereinsorgan ein Ausschlussverfahren nach
-              Massgabe der Statuten einleiten. Ein automatischer Ausschluss
-              findet nicht statt.
-            </p>
-            <p className={css.legal_text}>
-              Bei erheblichen Sicherheits- oder Verhaltensverstössen kann die
-              Trainingsleitung zur unmittelbaren Gefahrenabwehr die Teilnahme am
-              Training untersagen. Ein Ausschluss aus dem Verein erfolgt
-              ausschliesslich nach den Statuten und den anwendbaren gesetzlichen
-              Bestimmungen. Vor einem Ausschluss wird dem Mitglied Gelegenheit
-              zur Stellungnahme gegeben. Der Entscheid wird mitgeteilt.
-              Gesetzliche Anfechtungsrechte, insbesondere Art. 75 ZGB, bleiben
-              vorbehalten. Offene Forderungen und allfällige Rückerstattungen
-              werden separat nach den anwendbaren Regeln abgerechnet.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              14. Trainingsangebot und Änderungen
-            </h2>
-            <p className={css.legal_text}>
-              Organisatorisch notwendige Änderungen des Trainingsplans werden
-              möglichst frühzeitig bekannt gegeben. Wesentliche Einschränkungen
-              vereinbarter Leistungen werden angemessen berücksichtigt.
-              Gesetzliche Ansprüche auf Anpassung, Rückerstattung oder
-              Beendigung bleiben bestehen. Änderungen dieser AGB gelten für neue
-              Verträge; für bestehende Verträge gelten sie nur bei wirksamer
-              Vereinbarung oder aufgrund einer gesetzlichen Grundlage.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>15. Datenschutz</h2>
-            <p className={css.legal_text}>
-              Personendaten werden nach dem anwendbaren schweizerischen
-              Datenschutzrecht bearbeitet. Informationen zur Bearbeitung von
-              Daten über die Website findest du in unserer{" "}
-              <Link className={css.legal_link} href="/datenschutz">
-                Datenschutzerklärung
-              </Link>
-              . Informationen zur Datenbearbeitung im Rahmen der Mitgliedschaft
-              werden bei der Aufnahme bereitgestellt. Gesundheitsdaten werden
-              nur im erforderlichen Umfang bearbeitet und besonders geschützt.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              16. Anwendbares Recht und Gerichtsstand
-            </h2>
-            <p className={css.legal_text}>
-              Es gilt schweizerisches Recht, unter Vorbehalt zwingender
-              gesetzlicher Vorschriften. Der Gerichtsstand richtet sich nach den
-              gesetzlichen Bestimmungen. Zwingende und teilzwingende
-              Gerichtsstände, insbesondere bei anwendbaren Konsumentenverträgen
-              nach Art. 32 und 35 ZPO, bleiben vorbehalten.
-            </p>
-          </section>
-
-          <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>17. Kontakt</h2>
-            <p className={css.legal_text}>
-              Bei Fragen zu Mitgliedschaft, Abonnement, Kündigung oder
-              Rückerstattung kannst du dich an den Verein wenden:{" "}
-              <a className={css.legal_link} href={`mailto:${email}`}>
-                {email}
-              </a>
-              . Weitere Angaben findest du im{" "}
-              <Link className={css.legal_link} href="/impressum">
-                Impressum
-              </Link>
-              .
-            </p>
-          </section>
+          {articles.map(({ title, paragraphs }) => (
+            <section className={css.legal_block} key={title}>
+              <h2 className={css.legal_subtitle}>{title}</h2>
+              {paragraphs.map((paragraph, index) => (
+                <p className={css.legal_text} key={index}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
         </div>
-
-        <Link className={css.legal_back} href="/">
-          ZURÜCK ZUR STARTSEITE
-        </Link>
+        <Link className={css.legal_back} href="/">ZURÜCK ZUR STARTSEITE</Link>
       </div>
     </article>
   );
