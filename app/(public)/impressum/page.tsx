@@ -108,17 +108,29 @@ export default function ImpressumPage() {
           {/* Vertretungsberechtigte Personen */}
 
           <section className={css.legal_block}>
-            <h2 className={css.legal_subtitle}>
-              Vertretungsberechtigte Personen
-            </h2>
+            <h2 className={css.legal_subtitle}>Zeichnungsberechtigung</h2>
+
+            <p className={css.legal_text}>
+              Die Zeichnungsberechtigung richtet sich nach Art. 11 der
+              Vereinsstatuten.
+            </p>
 
             <ul className={css.legal_list}>
-              {representatives.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
+              <li>Andreas Louis Imhof (Präsident): Einzelunterschrift.</li>
+
+              <li>
+                Dmytro Chernenko (Vizepräsident): Bei Verhinderung des
+                Präsidenten Kollektivunterschrift zu zweien mit der Kassierin.
+              </li>
+
+              <li>
+                Siuzanna Chernenko (Kassierin): Kollektivunterschrift zu zweien
+                mit dem Vizepräsidenten bei Verhinderung des Präsidenten sowie
+                Einzelunterschrift für die laufende Kasse und das
+                Bankkontokorrent des Vereins.
+              </li>
             </ul>
           </section>
-
           {/* Registerinformationen */}
 
           {(uid || commercialRegister) && (
