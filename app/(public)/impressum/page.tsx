@@ -24,7 +24,6 @@ export default function ImpressumPage() {
     phone,
     website,
     board,
-    representatives,
     uid,
     commercialRegister,
   } = legalInfo;
