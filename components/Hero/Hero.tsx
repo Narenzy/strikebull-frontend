@@ -69,7 +69,7 @@ export default function Hero() {
       >
         <source
           media="(min-width: 1280px)"
-          srcSet={desktop.srcSet}
+          srcSet={desktop.srcSet ?? desktop.src}
           sizes={desktop.sizes}
           width={desktop.width}
           height={desktop.height}
@@ -77,7 +77,7 @@ export default function Hero() {
 
         <source
           media="(min-width: 768px)"
-          srcSet={tablet.srcSet}
+          srcSet={tablet.srcSet ?? tablet.src}
           sizes={tablet.sizes}
           width={tablet.width}
           height={tablet.height}
